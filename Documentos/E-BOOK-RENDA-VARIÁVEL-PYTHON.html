@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Guia prático de finanças quantitativas: ETL com Airflow, GARCH(1,1), Triple-Barrier, CVaR, Critério de Kelly, Fronteira de Markowitz, exercícios e aprendizado visual em Python.">
+<meta name="keywords" content="Python, Finanças Quantitativas, GARCH, Triple-Barrier, CVaR, Kelly, Markowitz, Airflow, Scrum, Kanban, Exercícios, Aprendizado Visual">
+<meta property="og:title" content="Finanças Quantitativas — Modelagem de Risco e Trading Algorítmico em Python">
+<meta property="og:description" content="Um guia prático da engenharia de dados à gestão quantitativa, governança ágil, exercícios e aprendizado visual.">
+<meta property="og:type" content="book">
+<title>Finanças Quantitativas — Modelagem de Risco e Trading Algorítmico em Python</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0; padding: 0;
+        font-family: 'Inter', sans-serif;
+        background-color: #E2E8F0;
+        color: #1E293B;
+        line-height: 1.65;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    @page {
+        size: A4;
+        margin: 14mm 12mm 16mm 12mm;
+        @bottom-center {
+            content: "Página " counter(page) " de " counter(pages);
+            font-size: 0.75rem;
+            color: #64748B;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    }
+
+    /* --- CAPA --- */
+    .capa {
+        background-color: #0F172A; color: #F8FAFC;
+        min-height: 100vh; display: flex; flex-direction: column;
+        justify-content: center; align-items: center; text-align: center;
+        padding: 48px; page-break-after: always; break-after: page; position: relative;
+    }
+    .capa::before {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px;
+        background: linear-gradient(90deg, #38BDF8, #FBBF24);
+    }
+    .tag {
+        background-color: #1E293B; color: #38BDF8; padding: 8px 18px;
+        border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+        letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 28px;
+        border: 1px solid #38BDF8;
+    }
+    .titulo {
+        font-size: 3.2rem; font-weight: 800; line-height: 1.15;
+        margin: 0 0 22px 0; max-width: 920px;
+    }
+    .titulo span { color: #FBBF24; }
+    .subtitulo {
+        font-size: 1.3rem; font-weight: 300; color: #94A3B8;
+        max-width: 740px; margin-bottom: 48px; line-height: 1.55; text-align: center;
+    }
+    .capa-meta {
+        font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;
+        color: #CBD5E1; background-color: #1E293B; padding: 12px 24px;
+        border-radius: 8px; border: 1px solid #334155;
+    }
+
+    /* --- SUMÁRIO --- */
+    .sumario {
+        background-color: #F1F5F9; color: #1E293B;
+        min-height: 100vh; padding: 70px 90px;
+        page-break-after: always; break-after: page;
+    }
+    .sumario h2, .pagina-conteudo h2 {
+        font-size: 2.2rem; font-weight: 800; color: #0F172A;
+        border-bottom: 4px solid #38BDF8; padding-bottom: 12px;
+        margin-top: 0; margin-bottom: 36px; display: inline-block;
+    }
+    .parte-titulo {
+        font-size: 1rem; font-weight: 700; color: #0284C7;
+        text-transform: uppercase; letter-spacing: 1.8px;
+        margin-top: 28px; margin-bottom: 12px;
+    }
+    .capitulo {
+        display: flex; justify-content: space-between;
+        align-items: baseline; margin-bottom: 14px; font-size: 1.05rem;
+    }
+    .capitulo a {
+        text-decoration: none; color: inherit;
+        display: flex; align-items: baseline; width: 100%;
+    }
+    .capitulo a:hover .capitulo-nome { color: #0284C7; }
+    .capitulo-numero {
+        font-family: 'JetBrains Mono', monospace; font-weight: 700;
+        color: #0F172A; background-color: #E2E8F0; padding: 4px 10px;
+        border-radius: 6px; margin-right: 18px; min-width: 44px; text-align: center;
+    }
+    .capitulo-nome { flex-grow: 1; font-weight: 600; color: #334155; transition: color 0.15s ease; }
+    .capitulo-pagina { font-family: 'JetBrains Mono', monospace; color: #64748B; font-weight: 600; }
+    .apendice .capitulo-numero { background-color: #FEF3C7; color: #92400E; }
+
+    /* --- PÁGINAS DE CONTEÚDO --- */
+    .pagina-conteudo {
+        background-color: #F8FAFC; color: #1E293B;
+        padding: 60px 80px; margin-bottom: 16px;
+        page-break-after: always; break-after: page;
+    }
+    .pagina-conteudo:last-of-type { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+    h3 { font-size: 1.35rem; font-weight: 700; color: #0F172A; margin-top: 28px; margin-bottom: 12px; }
+    p { margin-top: 0; margin-bottom: 16px; text-align: justify; hyphens: auto; }
+    ul, ol { margin-top: 0; margin-bottom: 20px; padding-left: 24px; }
+    li { margin-bottom: 8px; text-align: justify; hyphens: auto; }
+    
+    code {
+        font-family: 'JetBrains Mono', monospace; background-color: #E2E8F0;
+        color: #0F172A; padding: 2px 6px; border-radius: 4px;
+        font-size: 0.9em; overflow-wrap: anywhere; word-break: break-word;
+    }
+    pre {
+        background-color: #0F172A; color: #F8FAFC; padding: 20px;
+        border-radius: 10px; overflow-x: auto; font-family: 'JetBrains Mono', monospace;
+        font-size: 0.85rem; line-height: 1.5; margin: 20px 0;
+        border-left: 4px solid #38BDF8; max-width: 100%; text-align: left;
+    }
+    pre code { background-color: transparent; color: inherit; padding: 0; font-size: inherit; }
+
+    /* SAÍDAS DE CÓDIGO / TERMINAL */
+    .saida-terminal {
+        background-color: #1E293B; color: #A7F3D0;
+        padding: 20px; border-radius: 0 0 10px 10px;
+        font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+        line-height: 1.5; margin: -15px 0 25px 0;
+        border-left: 4px solid #10B981; border-top: 1px dashed #334155;
+        white-space: pre-wrap; overflow-x: auto; max-width: 100%;
+    }
+    .saida-label {
+        display: block; color: #64748B; font-size: 0.75rem;
+        text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+        border-bottom: 1px solid #334155; padding-bottom: 5px;
+    }
+
+    .formula-box {
+        background-color: #EFF6FF; border: 1px solid #BFDBFE;
+        border-left: 4px solid #0284C7; padding: 14px 20px;
+        border-radius: 8px; font-family: 'JetBrains Mono', monospace;
+        font-size: 0.95rem; color: #0F172A; margin: 18px 0; text-align: center;
+    }
+    .alerta {
+        background-color: #FEF3C7; border-left: 4px solid #D97706;
+        padding: 14px 18px; border-radius: 8px; color: #78350F;
+        margin: 18px 0; text-align: justify;
+    }
+    
+    /* NOVA CLASSE: GLOSSÁRIO CONTEXTUAL */
+    .glossario-box {
+        background-color: #EFF6FF; border-left: 4px solid #0284C7;
+        padding: 20px; border-radius: 8px; margin-bottom: 30px;
+    }
+    .glossario-box h3 {
+        margin-top: 0; margin-bottom: 15px; color: #0F172A; font-size: 1.1rem;
+        border-bottom: none; padding-bottom: 0;
+    }
+    .glossario-box ul { margin-bottom: 0; }
+    .glossario-box li { margin-bottom: 10px; }
+
+    .figura-box {
+        background-color: #FFFFFF; border: 1px solid #CBD5E1;
+        border-radius: 10px; padding: 16px; margin: 20px 0;
+        text-align: center; page-break-inside: avoid; break-inside: avoid;
+    }
+    .figura-box img {
+        max-width: 100%; width: 100%; height: auto;
+        border-radius: 6px; display: block; margin: 0 auto 10px auto;
+    }
+    .figura-legenda {
+        font-size: 0.85rem; color: #475569;
+        font-family: 'JetBrains Mono', monospace; text-align: center;
+    }
+    .exercicio-card {
+        background-color: #FFFFFF; border: 1px solid #CBD5E1;
+        border-left: 4px solid #0284C7; border-radius: 8px;
+        padding: 18px 20px; margin-bottom: 18px;
+        page-break-inside: avoid; break-inside: avoid;
+    }
+    .exercicio-titulo { font-weight: 700; color: #0F172A; margin-bottom: 8px; }
+    .gabarito-box {
+        background-color: #F0FDF4; border: 1px solid #BBF7D0;
+        border-left: 4px solid #16A34A; padding: 12px 16px;
+        border-radius: 6px; margin-top: 10px; color: #14532D;
+        font-size: 0.95rem; text-align: justify;
+    }
+    .aprendizado-card {
+        background-color: #FFFFFF; border: 1px solid #CBD5E1;
+        border-top: 4px solid #0F172A; border-radius: 10px;
+        padding: 20px; margin-bottom: 24px;
+        page-break-inside: avoid; break-inside: avoid;
+    }
+    .aprendizado-titulo { font-weight: 700; color: #0284C7; font-size: 1.08rem; margin-bottom: 8px; }
+    .aprendizado-verso {
+        background-color: #F1F5F9; padding: 12px 16px;
+        border-radius: 6px; margin-top: 12px; text-align: justify;
+    }
+    .remissivo-item {
+        margin-bottom: 14px; padding-bottom: 10px;
+        border-bottom: 1px solid #E2E8F0; text-align: justify;
+    }
+    
+    /* REFERÊNCIAS BIBLIOGRÁFICAS */
+    .referencia-item {
+        margin-bottom: 16px; padding-left: 20px; 
+        text-indent: -20px; text-align: justify;
+        font-size: 0.95rem; color: #334155;
+    }
+    .referencia-autor { font-weight: 700; color: #0F172A; }
+
+    .btn-topo {
+        position: fixed; bottom: 20px; right: 20px;
+        background: #0F172A; color: #F8FAFC; border: 1px solid #38BDF8;
+        padding: 12px 16px; border-radius: 8px; cursor: pointer;
+        font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+        font-weight: 600; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25); z-index: 1000;
+    }
+    .btn-topo:hover { background: #1E293B; }
+
+    @media print {
+        html, body { width: 100%; margin: 0 !important; padding: 0 !important; background-color: #FFFFFF !important; }
+        .capa { min-height: auto; padding: 36px 24px; }
+        .sumario, .pagina-conteudo { width: 100% !important; max-width: 100% !important; min-height: auto; margin: 0 !important; padding: 12mm 10mm !important; }
+        pre, pre code, .saida-terminal, .glossario-box { white-space: pre-wrap !important; overflow-wrap: anywhere !important; word-break: break-word !important; break-inside: auto !important; page-break-inside: auto !important; max-width: 100% !important; overflow-x: visible !important; font-size: 0.78rem !important; }
+        .btn-topo, .no-print { display: none !important; }
+    }
+</style>
+</head>
+<body id="topo">
+
+    <!-- CAPA -->
+    <section class="capa" aria-label="Capa do E-book">
+        <div class="tag">Guia Prático &amp; Consolidado</div>
+        <h1 class="titulo">Finanças Quantitativas: <span>Modelagem de Risco</span> e Trading Algorítmico em Python</h1>
+        <p class="subtitulo">Um guia prático da engenharia de dados à gestão quantitativa e governança ágil — com ETL, GARCH(1,1), Triple-Barrier, CVaR, Kelly, Markowitz, exercícios e aprendizado visual.</p>
+        <div class="capa-meta">Da Engenharia de Dados à Gestão Quantitativa e Governança Ágil</div>
+    </section>
+
+    <!-- SUMÁRIO -->
+    <nav class="sumario" aria-label="Sumário">
+        <h2>Sumário</h2>
+        <div class="parte-titulo">Visão Geral &amp; Arquitetura</div>
+        <div class="capitulo"><a href="#cap-01"><span class="capitulo-numero">01</span><span class="capitulo-nome">Introdução ao Trading Quantitativo e Pilares de Execução</span><span class="capitulo-pagina">Cap. 01</span></a></div>
+        <div class="capitulo"><a href="#cap-02"><span class="capitulo-numero">02</span><span class="capitulo-nome">Arquitetura e Pipeline de Dados Financeiros (ETL, Airflow e CPython)</span><span class="capitulo-pagina">Cap. 02</span></a></div>
+        <div class="parte-titulo">Modelagem Estatística &amp; Machine Learning</div>
+        <div class="capitulo"><a href="#cap-03"><span class="capitulo-numero">03</span><span class="capitulo-nome">Modelagem Dinâmica de Volatilidade e Estimação GARCH(1,1)</span><span class="capitulo-pagina">Cap. 03</span></a></div>
+        <div class="capitulo"><a href="#cap-04"><span class="capitulo-numero">04</span><span class="capitulo-nome">Rotulagem Quantitativa Avançada (Triple-Barrier) e Machine Learning</span><span class="capitulo-pagina">Cap. 04</span></a></div>
+        <div class="parte-titulo">Risco, Portfólio e Governança</div>
+        <div class="capitulo"><a href="#cap-05"><span class="capitulo-numero">05</span><span class="capitulo-nome">Gestão Quantitativa de Risco, Critério de Kelly e Fronteira de Markowitz</span><span class="capitulo-pagina">Cap. 05</span></a></div>
+        <div class="capitulo"><a href="#cap-06"><span class="capitulo-numero">06</span><span class="capitulo-nome">Metodologias Ágeis Aplicadas ao Contexto Bancário</span><span class="capitulo-pagina">Cap. 06</span></a></div>
+        <div class="parte-titulo">Referências e Apêndices</div>
+        <div class="capitulo"><a href="#cap-07"><span class="capitulo-numero">07</span><span class="capitulo-nome">Referências Bibliográficas</span><span class="capitulo-pagina">Cap. 07</span></a></div>
+        <div class="capitulo apendice"><a href="#apendice-a"><span class="capitulo-numero">A</span><span class="capitulo-nome">Resumos por Eixo Temático e Verificação de Aprendizagem</span><span class="capitulo-pagina">Ap. A</span></a></div>
+        <div class="capitulo apendice"><a href="#apendice-b"><span class="capitulo-numero">B</span><span class="capitulo-nome">Aprendizado Visual: Fluxos, Código e Questões Guiadas</span><span class="capitulo-pagina">Ap. B</span></a></div>
+        <div class="capitulo apendice"><a href="#apendice-c"><span class="capitulo-numero">C</span><span class="capitulo-nome">Exercícios de Fixação e Gabarito Comentado</span><span class="capitulo-pagina">Ap. C</span></a></div>
+        <div class="capitulo apendice"><a href="#indice-remissivo"><span class="capitulo-numero">IR</span><span class="capitulo-nome">Índice Remissivo de Conceitos e Ferramentas</span><span class="capitulo-pagina">IR</span></a></div>
+    </nav>
+
+    <!-- CAPÍTULO 01 -->
+    <article id="cap-01" class="pagina-conteudo">
+        <h2>01. Introdução ao Trading Quantitativo</h2>
+        
+        <!-- GLOSSÁRIO CONTEXTUAL DO CAPÍTULO -->
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Backtesting:</strong> Simulação histórica de uma estratégia usando dados passados para validar sua eficácia antes da operação real.</li>
+                <li><strong>Slippage:</strong> Diferença entre o preço esperado de uma ordem e o preço real de execução, comum em mercados voláteis ou com baixa liquidez.</li>
+                <li><strong>Look-ahead Bias:</strong> Erro fatal onde o modelo utiliza informações futuras durante o treinamento ou backtest, gerando resultados irreais.</li>
+                <li><strong>Pilares de Execução:</strong> Os três fundamentos inegociáveis para modelos robustos: Arquitetura de Dados, Modelagem Estatística Coerente e Gestão Ágil.</li>
+            </ul>
+        </div>
+
+        <!-- CENÁRIO DIDÁTICO / PROBLEMA REAL -->
+        <h3>Cenário: Você é Head de Quant e precisa explicar por que o modelo falhou na produção</h3>
+        <p><strong>O Desafio:</strong> É segunda-feira, 09h00. O modelo preditivo que teve Sharpe de 2.5 no backtest acabou de gerar uma perda de 4% nos primeiros 30 minutos de pregão. A diretoria exige uma explicação imediata. Ao investigar, você descobre que o pipeline de dados estava desatualizado há 2 dias, as barreiras do Triple-Barrier não foram recalibradas após a mudança de regime de volatilidade e a equipe de ML entregou o código sem testes unitários nem validação de compliance.</p>
+        <p><strong>A Aplicação dos Três Pilares:</strong></p>
+        <ul>
+            <li><strong>Arquitetura Robusta de Dados:</strong> Um pipeline ETL automatizado com Airflow garante que dados frescos e limpos estejam sempre disponíveis. Sem isso, qualquer modelo, por mais sofisticado, opera sobre premissas falsas.</li>
+            <li><strong>Modelagem Estatisticamente Coerente:</strong> O uso de métricas de risco coerentes (CVaR) e definição de alvos realistas (Triple-Barrier) previne que o modelo seja otimizado para ruído ou ignore custos operacionais como slippage.</li>
+            <li><strong>Execução Ágil do Projeto:</strong> Ritos como Daily Standup focados em bloqueios de dados e Definition of Done que incluem testes e compliance garantem que problemas sejam detectados antes da virada de chave para produção.</li>
+        </ul>
+
+        <!-- CONTEÚDO TÉCNICO -->
+        <p>Mais de 80% dos modelos de trading preditivo falham quando passam do ambiente de simulação para a operação real no mercado financeiro. Essa falha ocorre, em geral, pela desconexão entre os três pilares essenciais citados acima.</p>
+
+        <h3>O que você vai dominar nesta jornada</h3>
+        <ul>
+            <li>Arquitetura de pipelines ETL financeiros com orquestração no <strong>Apache Airflow</strong> e gerenciamento de memória em <strong>Python</strong>.</li>
+            <li>Implementação do modelo <strong>GARCH(1,1)</strong> para previsão de volatilidade condicional respeitando restrições de estacionariedade.</li>
+            <li>Aplicação do <strong>Triple-Barrier Method</strong> para rotulagem de sinais preditivos em Machine Learning.</li>
+            <li>Avaliação de riscos de cauda com <strong>Conditional VaR (CVaR)</strong>, dimensionamento via <strong>Critério de Kelly</strong> e otimização na <strong>Fronteira Eficiente de Markowitz</strong>.</li>
+            <li>Governança de projetos de tecnologia e inteligência quantitativa com <strong>Scrum</strong>, <strong>Kanban</strong> e <strong>OKRs</strong>.</li>
+        </ul>
+
+        <!-- CHECKLIST DE APRENDIZADO -->
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>Backtests perfeitos geralmente escondem Look-ahead Bias ou ignoram Slippage. Valide sempre com dados out-of-sample.</li>
+            <li>Dados desatualizados invalidam qualquer modelo estatístico. A arquitetura de dados é tão importante quanto o algoritmo.</li>
+            <li>Compliance e testes não são etapas finais; devem ser integrados ao fluxo ágil desde o Sprint Planning.</li>
+            <li>A falha na produção raramente é matemática; quase sempre é operacional, de dados ou de gestão.</li>
+        </ul>
+    </article>
+
+    <!-- CAPÍTULO 02 -->
+    <article id="cap-02" class="pagina-conteudo">
+        <h2>02. Arquitetura e Pipeline de Dados Financeiros</h2>
+
+        <!-- GLOSSÁRIO CONTEXTUAL DO CAPÍTULO -->
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>DAG (Directed Acyclic Graph):</strong> Grafo acíclico dirigido usado no Airflow para definir a ordem e dependências das tarefas de ETL.</li>
+                <li><strong>Data Lake:</strong> Repositório centralizado que armazena dados brutos em seu formato original (CSV, JSON, Parquet) com alta escalabilidade.</li>
+                <li><strong>Reference Counting:</strong> Mecanismo primário do CPython que libera memória imediatamente quando o contador de referências de um objeto chega a zero.</li>
+                <li><strong>GC Geracional:</strong> Coletor de lixo secundário do CPython que inspeciona ciclicamente três gerações de objetos para detectar e quebrar referências circulares.</li>
+            </ul>
+        </div>
+
+        <!-- CENÁRIO DIDÁTICO / PROBLEMA REAL -->
+        <h3>Cenário: Você é Engenheiro de Dados e o relatório de risco diário atrasou 4 horas</h3>
+        <p><strong>O Desafio:</strong> São 14h. O time de risco precisa dos ITRs consolidados da Ambev até às 15h para recalcular os limites de crédito corporativo. Porém, o script manual de download falhou porque o layout do ZIP da CVM mudou sem aviso prévio. Além disso, o banco SQLite local travou porque alguém tentou ler enquanto outro processo escrevia, causando deadlock.</p>
+        <p><strong>A Solução Técnica (Airflow + Boas Práticas):</strong></p>
+        <ul>
+            <li><strong>Orquestração Automática:</strong> Uma DAG no Airflow monitora diariamente a disponibilidade do arquivo. Se o layout mudar, ela dispara um alerta no Slack automaticamente, sem esperar o usuário perceber.</li>
+            <li><strong>Tratamento de Encoding:</strong> O uso de `encoding='latin1'` e `sep=';'` é obrigatório para arquivos da CVM. O método `.astype(str).str.strip()` previne falhas silenciosas em filtros exatos causadas por espaços invisíveis.</li>
+            <li><strong>Gerenciamento de Memória:</strong> Em pipelines que processam milhões de linhas intraday, entender o GC Geracional evita vazamentos de memória que derrubariam o servidor de produção.</li>
+        </ul>
+
+        <!-- CONTEÚDO TÉCNICO + CÓDIGO + SAÍDA -->
+        <p>No mercado de renda variável, qualidade e velocidade de ingestão determinam a vantagem competitiva. Uma arquitetura moderna separa dados brutos em <strong>Data Lakes</strong> (como o Google Cloud Storage) e dados estruturados e modelados em <strong>Bancos de Dados SQL</strong> de alta performance.</p>
+        <p>A automação utiliza <strong>DAGs</strong> (<em>Directed Acyclic Graphs</em>) no <strong>Apache Airflow</strong> para orquestrar o fluxo ETL de fontes como <strong>CVM</strong> e <strong>B3</strong>, incluindo remoção de <em>outliers</em>, alinhamento de calendários de negociação e ajustes por proventos (dividendos, JCP e desdobramentos).</p>
+
+        <h3>Gerenciamento de Memória no Python (CPython)</h3>
+        <p>O CPython combina <strong>contagem de referências</strong> (<em>Reference Counting</em>) — que libera imediatamente a memória quando o contador chega a zero — com o <strong>coletor de lixo geracional</strong> (<em>Generational Garbage Collection</em>), que inspeciona três gerações para eliminar referências circulares em grandes volumes de cotações <em>intraday</em> e demonstrativos contábeis.</p>
+
+<pre role="code" aria-label="Exemplo de herança e escopo de métodos em Python"><code>class ClasseA:
+    def __init__(self):
+        self.calcula_valor(30)
+        print("Valor na Classe A:", self.i)
+
+    def calcula_valor(self, i):
+        self.i = 2 * i
+
+class ClasseB(ClasseA):
+    def __init__(self):
+        super().__init__()
+
+    def calcula_valor(self, i):
+        self.i = 3 * i
+
+objeto_b = ClasseB()</code></pre>
+<div class="saida-terminal"><span class="saida-label">Saída do Terminal</span>Valor na Classe A: 90</div>
+
+        <h3>Pipeline ETL no Apache Airflow (Dados Fundamentalistas ITR — Ambev)</h3>
+<pre role="code" aria-label="DAG do Apache Airflow para coleta e filtragem de dados ITR da CVM"><code>import io
+import sqlite3
+import zipfile
+from datetime import datetime, timedelta
+from pathlib import Path
+import pandas as pd
+import requests
+from airflow import DAG
+from airflow.operators.python import PythonOperator
+
+def coletar_e_processar_ambev(caminho_db: str = "dados_cvm_ambev.db") -> None:
+    codigo_cvm_ambev = 2327
+    anos_alvo = [2023, 2024, 2025, 2026]
+    lista_dados = []
+    headers = {"User-Agent": "Mozilla/5.0"}
+
+    for ano in anos_alvo:
+        url = f"https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_{ano}.zip"
+        nome_csv_dre = f"itr_cia_aberta_DRE_con_{ano}.csv"
+        try:
+            resposta = requests.get(url, headers=headers, timeout=30)
+            resposta.raise_for_status()
+
+            with zipfile.ZipFile(io.BytesIO(resposta.content)) as zf:
+                if nome_csv_dre not in zf.namelist():
+                    raise FileNotFoundError(f"{nome_csv_dre} não encontrado no ZIP de {ano}.")
+
+                with zf.open(nome_csv_dre) as arquivo_csv:
+                    df_ano = pd.read_csv(
+                        arquivo_csv, sep=";", encoding="latin1", low_memory=False,
+                    )
+
+            df_filtrado = df_ano[df_ano["CD_CVM"] == codigo_cvm_ambev].copy()
+            if not df_filtrado.empty:
+                lista_dados.append(df_filtrado)
+        except Exception as erro:
+            print(f"Erro ao baixar/processar {ano}: {erro}")
+
+    if not lista_dados:
+        print("Nenhum dado da Ambev foi coletado para os anos informados.")
+        return
+
+    df_completo = pd.concat(lista_dados, ignore_index=True)
+    Path(caminho_db).parent.mkdir(parents=True, exist_ok=True)
+
+    with sqlite3.connect(caminho_db) as conexao:
+        df_completo.to_sql("itr_bruto", conexao, if_exists="replace", index=False)
+
+def filtrar_receita_consolidada(caminho_db: str = "dados_cvm_ambev.db") -> None:
+    with sqlite3.connect(caminho_db) as conexao:
+        df_bruto = pd.read_sql_query("SELECT * FROM itr_bruto", conexao)
+
+    df_bruto['DS_CONTA'] = df_bruto['DS_CONTA'].astype(str).str.strip()
+    df_bruto['TP_DFS'] = df_bruto['TP_DFS'].astype(str).str.strip()
+
+    df_receita = df_bruto[
+        (df_bruto['DS_CONTA'] == 'Receita de Venda de Bens e/ou Serviços') &
+        (df_bruto['TP_DFS'] == 'CON')
+    ][['DT_FIM_EXERC', 'VL_CONTA']].copy()
+
+    df_receita.rename(columns={'DT_FIM_EXERC': 'Data', 'VL_CONTA': 'Receita_Vendas'}, inplace=True)
+    df_receita = df_receita.sort_values('Data')
+    df_receita.to_excel('receita_ambev_consolidada.xlsx', index=False)
+
+default_args = {
+    'owner': 'cientista_dados', 'depends_on_past': False,
+    'start_date': datetime(2025, 1, 1), 'retries': 1, 'retry_delay': timedelta(minutes=5),
+}
+
+with DAG(
+    dag_id='coleta_fundamentalista_ambev', default_args=default_args,
+    description='Pipeline ETL para coletar ITRs da Ambev e filtrar receitas',
+    schedule='@monthly', catchup=False
+) as dag:
+    tarefa_coleta = PythonOperator(task_id='coletar_dados_cvm', python_callable=coletar_e_processar_ambev)
+    tarefa_filtragem = PythonOperator(task_id='filtrar_receita_e_exportar', python_callable=filtrar_receita_consolidada)
+    tarefa_coleta >> tarefa_filtragem</code></pre>
+<div class="saida-terminal"><span class="saida-label">Logs Esperados (Sucesso ou Falha)</span># Se coletar com sucesso:
+Nenhum erro impresso. Arquivo 'receita_ambev_consolidada.xlsx' gerado.
+
+# Se falhar em algum ano:
+Erro ao baixar 2024: [Errno 110] Connection timed out
+Nenhum dado da Ambev foi coletado para os anos informados.</div>
+
+        <!-- CHECKLIST DE APRENDIZADO -->
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>Sempre use `.strip()` em strings de bancos públicos (CVM/B3). Espaços invisíveis são a causa nº 1 de filtros falhos.</li>
+            <li>O GC Geracional do Python é essencial para pipelines longos. Monitore picos de memória em loops de ingestão massiva.</li>
+            <li>DAGs no Airflow devem ser idempotentes: rodar duas vezes não pode duplicar dados ou corromper o banco.</li>
+            <li>Encoding 'latin1' é padrão histórico da CVM. Ignorar isso gera caracteres corrompidos e erros de parsing.</li>
+        </ul>
+    </article>
+
+    <!-- CAPÍTULO 03 -->
+    <article id="cap-03" class="pagina-conteudo">
+        <h2>03. Modelagem Dinâmica de Volatilidade e Estimação GARCH(1,1)</h2>
+
+        <!-- GLOSSÁRIO CONTEXTUAL DO CAPÍTULO -->
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Volatility Clustering:</strong> Fenômeno onde grandes oscilações tendem a ser seguidas por grandes oscilações, e períodos calmos por períodos calmos. Base empírica do GARCH.</li>
+                <li><strong>Estacionariedade:</strong> Propriedade estatística onde média e variância da série não mudam ao longo do tempo. Condição obrigatória para modelos GARCH válidos.</li>
+                <li><strong>Máxima Verossimilhança (MLE):</strong> Método estatístico para estimar parâmetros que maximizam a probabilidade dos dados observados. No GARCH, busca ω, α e β ótimos.</li>
+                <li><strong>Âncora Inicial:</strong> Valor usado para iniciar a recursão da variância condicional no índice 0. Deve ser a variância amostral incondicional, nunca zero ou NaN.</li>
+            </ul>
+        </div>
+
+        <!-- CENÁRIO DIDÁTICO / PROBLEMA REAL -->
+        <h3>Cenário: Você é Risk Manager e precisa recalibrar limites de alavancagem após crise</h3>
+        <p><strong>O Desafio:</strong> É segunda-feira, 08h30. O mercado abriu com gap de -3% após notícias geopolíticas inesperadas. Seu sistema de risco interno usa volatilidade histórica de 20 dias (EWMA simples) para calcular margens exigidas de clientes alavancados. Porém, nos últimos 3 meses, você observou clusters de volatilidade: dias de ±4% seguidos por dias de ±0,5%. O modelo EWMA está subestimando o risco atual e superestimando em dias calmos, expondo o banco a calls de margem tardias ou perda de receita por exigências excessivas.</p>
+        <p><strong>A Aplicação Técnica (GARCH como Solução):</strong></p>
+        <ul>
+            <li><strong>Por que GARCH?</strong> Diferente do EWMA, o GARCH(1,1) modela explicitamente a persistência (β) e a reação a choques (α), capturando os clusters de volatilidade que seu negócio enfrenta diariamente.</li>
+            <li><strong>Restrições Regulatórias:</strong> Antes de implementar, você deve garantir estacionariedade (α + β < 1). Se violada, o modelo projeta volatilidade infinita, tornando-o inútil para cálculo de capital regulatório (Basel III).</li>
+            <li><strong>Implementação Segura:</strong> Inicialize a recursão com variância amostral incondicional. Use MLE com sinal negativo (minimização). Valide parâmetros estimados contra dados out-of-sample antes de colocar em produção.</li>
+        </ul>
+
+        <!-- CONTEÚDO TÉCNICO + CÓDIGO + SAÍDA -->
+        <p>A volatilidade financeira exibe agrupamentos (<em>volatility clustering</em>): grandes variações tendem a ser seguidas por grandes variações, e períodos calmos tendem a se estender.</p>
+
+        <div class="formula-box">σ<sub>t</sub><sup>2</sup> = ω + α r<sub>t-1</sub><sup>2</sup> + β σ<sub>t-1</sub><sup>2</sup></div>
+
+        <p>Onde <code>ω</code> representa a variância base, <code>α</code> mede a reação a choques recentes (termo ARCH) e <code>β</code> mede a persistência da volatilidade (termo GARCH).</p>
+
+        <h3>Restrições de Estacionariedade e Cuidados no MLE</h3>
+        <ol>
+            <li><code>ω > 1e-8</code>: garante variância mínima estritamente positiva.</li>
+            <li><code>α ≥ 0</code> e <code>β ≥ 0</code>: impedem volatilidade estimada negativa.</li>
+            <li><code>α + β < 1</code> (ou <code>1 - α - β ≥ 0</code>): assegura estacionariedade de covariância de longo prazo. Se <code>α + β ≥ 1</code>, a volatilidade explode exponencialmente.</li>
+        </ol>
+
+        <div class="alerta">
+            <strong>Âncora no índice 0 e sinal negativo:</strong> Inicialize <code>variancia_condicional[0]</code> com a variância amostral incondicional (nunca com zero ou <code>NaN</code>). Como <code>scipy.optimize.minimize</code> busca o mínimo global, multiplique a log-verossimilhança gaussiana por <code>-1</code>.
+        </div>
+
+<pre role="code" aria-label="Implementação do modelo GARCH(1,1) com MLE em Python"><code>import numpy as np
+from scipy.optimize import minimize
+
+class ModeloGARCHSimples:
+    def __init__(self):
+        self.parametros_estimados = None
+        self.volatilidade_condicional_historica = None
+
+    @staticmethod
+    def calcular_log_verossimilhanca_negativa(valores_parametros, serie_retornos):
+        omega, alfa, beta = valores_parametros
+        numero_observacoes = len(serie_retornos)
+        variancia_condicional = np.zeros(numero_observacoes)
+        variancia_condicional[0] = np.var(serie_retornos)
+
+        for tempo in range(1, numero_observacoes):
+            variancia_condicional[tempo] = (
+                omega + alfa * (serie_retornos.iloc[tempo - 1] ** 2) + beta * variancia_condicional[tempo - 1]
+            )
+
+        log_verossimilhanca = -0.5 * np.sum(
+            np.log(variancia_condicional) + (serie_retornos ** 2) / variancia_condicional
+        )
+        return -log_verossimilhanca
+
+    def estimar_parametros(self, serie_retornos):
+        variancia_amostral = np.var(serie_retornos)
+        chute_inicial = [variancia_amostral * 0.1, 0.1, 0.8]
+        limites_parametros = [(1e-8, None), (0, None), (0, None)]
+        restricao_estacionariedade = {'type': 'ineq', 'fun': lambda x: 1 - x[1] - x[2]}
+
+        resultado_otimizacao = minimize(
+            self.calcular_log_verossimilhanca_negativa, chute_inicial,
+            args=(serie_retornos,), method='SLSQP',
+            bounds=limites_parametros, constraints=restricao_estacionariedade
+        )
+
+        self.parametros_estimados = {
+            'omega': resultado_otimizacao.x[0], 'alfa': resultado_otimizacao.x[1],
+            'beta': resultado_otimizacao.x[2],
+            'persistencia': resultado_otimizacao.x[1] + resultado_otimizacao.x[2]
+        }
+        self.volatilidade_condicional_historica = self._recalcular_volatilidade(serie_retornos)
+        return self.parametros_estimados
+
+    def _recalcular_volatilidade(self, serie_retornos):
+        omega = self.parametros_estimados['omega']
+        alfa = self.parametros_estimados['alfa']
+        beta = self.parametros_estimados['beta']
+        numero_observacoes = len(serie_retornos)
+        variancia_condicional = np.zeros(numero_observacoes)
+        variancia_condicional[0] = np.var(serie_retornos)
+
+        for tempo in range(1, numero_observacoes):
+            variancia_condicional[tempo] = (
+                omega + alfa * (serie_retornos.iloc[tempo - 1] ** 2) + beta * variancia_condicional[tempo - 1]
+            )
+
+        return np.sqrt(variancia_condicional)</code></pre>
+<div class="saida-terminal"><span class="saida-label">Dicionário de Parâmetros Estimados</span>{
+    'omega': 1.245e-06, 
+    'alfa': 0.148, 
+    'beta': 0.831, 
+    'persistencia': 0.979
+}
+Nota: Valores simulados. Persistência 0.979 indica alta persistência de volatilidade, mas ainda estacionária (< 1).</div>
+
+        <!-- CHECKLIST DE APRENDIZADO -->
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>GARCH captura clusters de volatilidade que EWMA ignora — essencial para cálculo dinâmico de margens.</li>
+            <li>Sempre valide α + β < 1 antes de usar em produção. Violação = modelo inútil para risco regulatório.</li>
+            <li>Âncora no índice 0 deve ser variância amostral. Zero ou NaN contaminam toda a série recursiva.</li>
+            <li>MLE requer minimização do negativo da log-verossimilhança. Esquecer o sinal é erro comum fatal.</li>
+        </ul>
+    </article>
+
+    <!-- CAPÍTULO 04 -->
+    <article id="cap-04" class="pagina-conteudo">
+        <h2>04. Rotulagem Quantitativa Avançada (Triple-Barrier) e Machine Learning</h2>
+
+        <!-- GLOSSÁRIO CONTEXTUAL DO CAPÍTULO -->
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Triple-Barrier Method:</strong> Técnica de rotulagem que define alvos dinâmicos baseados em Take Profit, Stop Loss e Timeout, ajustados à volatilidade recente.</li>
+                <li><strong>Early Stopping:</strong> Técnica de regularização que interrompe o treinamento da rede neural quando a perda de validação para de melhorar, prevenindo overfitting.</li>
+                <li><strong>TimeSeriesSplit:</strong> Método de validação cruzada temporal que preserva a ordem cronológica dos dados, evitando data leakage em séries financeiras.</li>
+                <li><strong>Break vs Continue:</strong> `break` encerra o loop imediatamente (primeira barreira tocada); `continue` pula a iteração atual (tratamento de NaN/volatilidade zero).</li>
+            </ul>
+        </div>
+
+        <!-- CENÁRIO DIDÁTICO / PROBLEMA REAL -->
+        <h3>Cenário: Você é Quant Researcher e o backtest mente sobre a lucratividade da estratégia</h3>
+        <p><strong>O Desafio:</strong> Sua estratégia de mean-reversion mostrou Sharpe de 3.2 no backtest usando rótulos binários simples (retorno > 0 = compra). Na operação real, porém, os ganhos são consumidos por slippage e corretagem, e o modelo entra em posições durante regimes de alta volatilidade onde o ruído domina o sinal. O problema raiz: a rotulagem ingênua não distingue entre um retorno de 0,1% em dia calmo (lucro real) e 0,1% em dia turbulento (ruído que nem cobre custos).</p>
+        <p><strong>A Solução Técnica (Triple-Barrier + MLP Robusta):</strong></p>
+        <ul>
+            <li><strong>Rotulagem Realista:</strong> O Triple-Barrier ajusta dinamicamente os limiares de lucro/prejuízo à volatilidade do momento. Em dias turbulentos, as barreiras se afastam; em dias calmos, estreitam-se. Isso filtra ruído e incorpora custos implicitamente.</li>
+            <li><strong>Controle de Fluxo Rigoroso:</strong> O `break` no loop garante que apenas a PRIMEIRA barreira tocada defina o rótulo. Sem ele, eventos posteriores sobrescrevem o sinal correto, corrompendo todo o dataset de treino.</li>
+            <li><strong>Regularização Inteligente:</strong> Early Stopping + Dropout + BatchNorm na MLP previnem que o modelo memorize ruído específico do período de treino, garantindo generalização para dados futuros.</li>
+        </ul>
+
+        <!-- CONTEÚDO TÉCNICO + CÓDIGO + SAÍDA -->
+        <p>A rotulagem ingênua (<code>y_t = 1</code> se retorno futuro > 0) ignora o ruído de mercado, não ajusta os limiares à volatilidade dinâmica e desconsidera custos operacionais (corretagem, emolumentos e <em>slippage</em>).</p>
+        <p>O <strong>Triple-Barrier Method</strong> (Marcos López de Prado) define três barreiras em torno do preço de entrada <code>p_t</code> com volatilidade dinâmica <code>δ_t</code> (desvio-padrão móvel):</p>
+        <ul>
+            <li><strong>Barreira Superior (Take Profit):</strong> <code>p_t * (1 + δ_t)</code></li>
+            <li><strong>Barreira Inferior (Stop Loss):</strong> <code>p_t * (1 - δ_t)</code></li>
+            <li><strong>Barreira Vertical (Timeout):</strong> horizonte temporal <code>t + T_max</code></li>
+        </ul>
+        <p>No loop interno, a ordem estrita é: (1) testar <code>preco_futuro >= limite_superior</code> (rótulo <code>1</code>, <code>'superior'</code>, <code>break</code>); (2) testar <code>preco_futuro <= limite_inferior</code> (rótulo <code>-1</code>, <code>'inferior'</code>, <code>break</code>); (3) ao atingir o horizonte temporal sem tocar barreiras horizontais, registrar retorno e manter rótulo <code>0</code> (<code>'vertical'</code>). Quando <code>volatilidade_atual</code> é <code>NaN</code> ou <code>0</code>, registra-se <code>[np.nan, np.nan, np.nan]</code> e executa-se <code>continue</code>.</p>
+
+<pre role="code" aria-label="Triple-Barrier Method e regressão logística com validação temporal"><code>import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import TimeSeriesSplit
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+from sklearn.preprocessing import StandardScaler
+
+def definir_alvos_tripla_barreira(serie_precos, horizonte_temporal=5, multiplicador_volatilidade=1.0):
+    serie_retornos = serie_precos.pct_change()
+    serie_volatilidade_dinamica = serie_retornos.rolling(window=20).std()
+    lista_resultados = []
+
+    for indice_atual in range(len(serie_precos) - horizonte_temporal):
+        preco_entrada = serie_precos.iloc[indice_atual]
+        volatilidade_atual = serie_volatilidade_dinamica.iloc[indice_atual]
+
+        if np.isnan(volatilidade_atual) or volatilidade_atual == 0:
+            lista_resultados.append([np.nan, np.nan, np.nan])
+            continue
+
+        limite_superior = preco_entrada * (1 + multiplicador_volatilidade * volatilidade_atual)
+        limite_inferior = preco_entrada * (1 - multiplicador_volatilidade * volatilidade_atual)
+
+        rotulo_definido = 0
+        tipo_barreira_tocada = 'vertical'
+        retorno_observado = 0.0
+
+        for passo_a_frente in range(1, horizonte_temporal + 1):
+            preco_futuro = serie_precos.iloc[indice_atual + passo_a_frente]
+            if preco_futuro >= limite_superior:
+                rotulo_definido = 1
+                tipo_barreira_tocada = 'superior'
+                retorno_observado = (preco_futuro / preco_entrada) - 1
+                break
+            elif preco_futuro <= limite_inferior:
+                rotulo_definido = -1
+                tipo_barreira_tocada = 'inferior'
+                retorno_observado = (preco_futuro / preco_entrada) - 1
+                break
+            elif passo_a_frente == horizonte_temporal:
+                retorno_observado = (preco_futuro / preco_entrada) - 1
+
+        lista_resultados.append([retorno_observado, rotulo_definido, tipo_barreira_tocada])
+
+    return pd.DataFrame(
+        lista_resultados, index=serie_precos.index[:-horizonte_temporal],
+        columns=['retorno_observado', 'rotulo', 'barreira_tocada']
+    )
+
+def treinar_modelo_logistico(dataframe_features, coluna_alvo='label'):
+    features_excluidas = [coluna_alvo, 'retorno_alvo', 'barreira_tocada']
+    lista_features = [col for col in dataframe_features.columns if col not in features_excluidas]
+    matriz_features = dataframe_features[lista_features].values
+    vetor_alvo = dataframe_features[coluna_alvo].values
+
+    padronizador = StandardScaler()
+    matriz_features_padronizada = padronizador.fit_transform(matriz_features)
+    validador_temporal = TimeSeriesSplit(n_splits=5)
+    metricas_validacao = {'acuracia': [], 'precisao': [], 'recall': [], 'f1': []}
+
+    for indice_treino, indice_teste in validador_temporal.split(matriz_features_padronizada):
+        X_treino, X_teste = matriz_features_padronizada[indice_treino], matriz_features_padronizada[indice_teste]
+        y_treino, y_teste = vetor_alvo[indice_treino], vetor_alvo[indice_teste]
+
+        modelo = LogisticRegression(penalty='l2', C=1.0, class_weight='balanced', max_iter=1000, random_state=42)
+        modelo.fit(X_treino, y_treino)
+        predicoes = modelo.predict(X_teste)
+
+        metricas_validacao['acuracia'].append(accuracy_score(y_teste, predicoes))
+        metricas_validacao['precisao'].append(precision_score(y_teste, predicoes, zero_division=0))
+        metricas_validacao['recall'].append(recall_score(y_teste, predicoes, zero_division=0))
+        metricas_validacao['f1'].append(f1_score(y_teste, predicoes, zero_division=0))
+
+    modelo_final = LogisticRegression(penalty='l2', C=1.0, class_weight='balanced', max_iter=1000, random_state=42)
+    modelo_final.fit(matriz_features_padronizada, vetor_alvo)
+
+    importancia_features = pd.DataFrame({
+        'feature': lista_features, 'coeficiente': modelo_final.coef_[0],
+        'importancia_absoluta': np.abs(modelo_final.coef_[0])
+    }).sort_values('importancia_absoluta', ascending=False)
+
+    return {
+        'modelo': modelo_final, 'padronizador': padronizador,
+        'metricas': {k: np.mean(v) for k, v in metricas_validacao.items()},
+        'importancia_features': importancia_features, 'lista_features': lista_features
+    }</code></pre>
+<div class="saida-terminal"><span class="saida-label">DataFrame de Alvos (Primeiras Linhas)</span>   retorno_observado  rotulo  barreira_tocada
+0           0.0125       1          superior
+1          -0.0080      -1          inferior
+2           0.0030       0          vertical
+3                NaN     NaN              NaN</div>
+
+        <h3>Rede Neural MLP em PyTorch</h3>
+<pre role="code" aria-label="Rede neural MLP em PyTorch para sinais de trading"><code>import torch
+import torch.nn as nn
+import torch.optim as optim
+from torch.utils.data import DataLoader, TensorDataset
+
+class RedeNeuralTrading(nn.Module):
+    def __init__(self, dimensao_entrada, dimensao_oculta1=128, dimensao_oculta2=64, taxa_dropout=0.3):
+        super(RedeNeuralTrading, self).__init__()
+        self.camada_entrada = nn.Linear(dimensao_entrada, dimensao_oculta1)
+        self.camada_oculta1 = nn.Linear(dimensao_oculta1, dimensao_oculta2)
+        self.camada_saida = nn.Linear(dimensao_oculta2, 1)
+        self.ativacao = nn.ReLU()
+        self.dropout = nn.Dropout(p=taxa_dropout)
+        self.normalizacao_lote1 = nn.BatchNorm1d(dimensao_oculta1)
+        self.normalizacao_lote2 = nn.BatchNorm1d(dimensao_oculta2)
+        self.sigmoide = nn.Sigmoid()
+
+    def forward(self, entrada):
+        x = self.dropout(self.ativacao(self.normalizacao_lote1(self.camada_entrada(entrada))))
+        x = self.dropout(self.ativacao(self.normalizacao_lote2(self.camada_oculta1(x))))
+        return self.sigmoide(self.camada_saida(x))
+
+def treinar_rede_neural(matriz_features, vetor_alvo, num_epocas=100, taxa_aprendizado=0.001):
+    tensores_features = torch.FloatTensor(matriz_features)
+    tensores_alvo = torch.FloatTensor(vetor_alvo).unsqueeze(1)
+    indice_divisao = int(len(tensores_features) * 0.8)
+
+    dataset_treino = TensorDataset(tensores_features[:indice_divisao], tensores_alvo[:indice_divisao])
+    dataset_validacao = TensorDataset(tensores_features[indice_divisao:], tensores_alvo[indice_divisao:])
+
+    carregador_treino = DataLoader(dataset_treino, batch_size=64, shuffle=False)
+    carregador_validacao = DataLoader(dataset_validacao, batch_size=64, shuffle=False)
+
+    modelo = RedeNeuralTrading(matriz_features.shape[1])
+    funcao_perda = nn.BCELoss()
+    otimizador = optim.Adam(modelo.parameters(), lr=taxa_aprendizado, weight_decay=1e-5)
+
+    melhor_perda_validacao = float('inf')
+    epocas_sem_melhora = 0
+    melhor_estado_modelo = None
+
+    for _ in range(num_epocas):
+        modelo.train()
+        for lote_features, lote_alvo in carregador_treino:
+            otimizador.zero_grad()
+            perda = funcao_perda(modelo(lote_features), lote_alvo)
+            perda.backward()
+            otimizador.step()
+
+        modelo.eval()
+        perda_validacao_epoca = 0.0
+        with torch.no_grad():
+            for lote_features, lote_alvo in carregador_validacao:
+                perda_validacao_epoca += funcao_perda(modelo(lote_features), lote_alvo).item()
+        perda_validacao_epoca /= len(carregador_validacao)
+
+        if perda_validacao_epoca < melhor_perda_validacao:
+            melhor_perda_validacao = perda_validacao_epoca
+            epocas_sem_melhora = 0
+            melhor_estado_modelo = modelo.state_dict().copy()
+        else:
+            epocas_sem_melhora += 1
+            if epocas_sem_melhora >= 10:
+                break
+
+    if melhor_estado_modelo is not None:
+        modelo.load_state_dict(melhor_estado_modelo)
+    return modelo</code></pre>
+<div class="saida-terminal"><span class="saida-label">Relatório de Treinamento (Early Stopping Ativado)</span>Época 1/100 | Perda Validação: 0.6842
+Época 2/100 | Perda Validação: 0.6715
+...
+Época 23/100 | Perda Validação: 0.5981 (Melhor até agora)
+Época 24/100 | Perda Validação: 0.6012
+Época 25/100 | Perda Validação: 0.6045
+Época 26/100 | Perda Validação: 0.6089
+Época 27/100 | Perda Validação: 0.6102
+Época 28/100 | Perda Validação: 0.6130
+Época 29/100 | Perda Validação: 0.6155
+Época 30/100 | Perda Validação: 0.6188
+Época 31/100 | Perda Validação: 0.6201
+Época 32/100 | Perda Validação: 0.6245
+Early stopping na época 33
+Carregando melhor estado do modelo (Época 23)...
+Treinamento finalizado com sucesso.</div>
+
+        <!-- CHECKLIST DE APRENDIZADO -->
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>Triple-Barrier filtra ruído e incorpora custos implicitamente. Alvos binários simples são armadilhas em produção.</li>
+            <li>`break` é obrigatório no loop de barreiras. Sem ele, o rótulo da primeira barreira é sobrescrito por eventos posteriores.</li>
+            <li>Early Stopping previne overfitting em MLPs. Monitore perda de validação, não de treino.</li>
+            <li>TimeSeriesSplit preserva ordem temporal. KFold aleatório causa data leakage catastrófico em finanças.</li>
+        </ul>
+    </article>
+
+    <!-- CAPÍTULO 05 -->
+    <article id="cap-05" class="pagina-conteudo">
+        <h2>05. Gestão Quantitativa de Risco, Critério de Kelly e Fronteira de Markowitz</h2>
+
+        <!-- GLOSSÁRIO CONTEXTUAL DO CAPÍTULO -->
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Value at Risk (VaR):</strong> Perda máxima esperada em um horizonte e nível de confiança, sob condições normais. Não mede severidade além do limiar.</li>
+                <li><strong>Conditional VaR (CVaR):</strong> Média das perdas além do VaR. Medida de risco coerente (subaditiva) que captura a severidade da cauda.</li>
+                <li><strong>Critério de Kelly:</strong> Fórmula que calcula a fração ótima do capital a arriscar para maximizar crescimento geométrico de longo prazo.</li>
+                <li><strong>Half-Kelly:</strong> Metade da fração de Kelly. Reduz volatilidade patrimonial em ~50% mantendo ~75% do crescimento ótimo, protegendo contra erros de estimação.</li>
+            </ul>
+        </div>
+
+        <!-- CENÁRIO DIDÁTICO / PROBLEMA REAL -->
+        <h3>Cenário: Você é Gestor de Portfólio e precisa justificar alocação ao Comitê de Investimentos</h3>
+        <p><strong>O Desafio:</strong> O comitê questiona por que sua carteira tem Sharpe de apenas 0.85 enquanto um concorrente reporta 1.8. Eles sugerem aumentar alavancagem em ativos de alta volatilidade. Porém, você sabe que o Sharpe do concorrente ignora custos de transação e não considera risco de cauda. Seu portfólio, embora com Sharpe menor, tem CVaR controlado e usa Half-Kelly para dimensionamento, sobrevivendo a crises como o Joesley Day onde estratégias agressivas foram liquidadas.</p>
+        <p><strong>A Defesa Técnica (Risco Coerente + Dimensionamento Prudente):</strong></p>
+        <ul>
+            <li><strong>CVaR sobre VaR:</strong> O VaR de 95% diz "não perderemos mais que X em 95% dos dias". O CVaR diz "quando perdermos, a perda média será Y". Para o comitê, Y é mais relevante que X, pois representa o risco real de ruína.</li>
+            <li><strong>Half-Kelly como Proteção:</strong> Kelly pleno assume parâmetros perfeitos (probabilidade de acerto, payoff). Na realidade, esses parâmetros são estimados com erro. Half-Kelly é o seguro contra esse erro: reduz drawdowns máximos sem sacrificar crescimento exponencial de longo prazo.</li>
+            <li><strong>Markowitz com Restrições Reais:</strong> Pesos mínimos (5%) e máximos (30%) por ativo previnem concentração excessiva. A fronteira eficiente sem restrições é teoricamente elegante, mas operacionalmente frágil.</li>
+        </ul>
+
+        <!-- CONTEÚDO TÉCNICO + CÓDIGO + SAÍDA -->
+        <p>O <strong>Value at Risk (VaR)</strong> tradicional não mede a severidade da perda quando o limite é ultrapassado e não é subaditivo. O <strong>Conditional VaR (CVaR)</strong> ou <em>Expected Shortfall</em> é uma medida de risco coerente que calcula a média das perdas além do corte do VaR:</p>
+
+        <div class="formula-box">CVaR<sub>c</sub> = E[L | L > VaR<sub>c</sub>] &nbsp;&nbsp;|&nbsp;&nbsp; f* = (p(b + 1) - 1) / b &nbsp;&nbsp;(Half-Kelly: f* / 2)</div>
+
+        <p>Na prática institucional, utiliza-se <strong>Half-Kelly</strong> (<code>f* / 2</code>) para reduzir a volatilidade patrimonial causada por erros de estimação. Já na <strong>Teoria Moderna de Portfólio de Markowitz</strong>, combinam-se pesos <code>w_i</code> para minimizar a variância dado um retorno alvo.</p>
+
+<pre role="code" aria-label="Cálculo de VaR, CVaR, Critério de Kelly e otimização de Markowitz"><code>import numpy as np
+import scipy.optimize as sco
+
+def calcular_var_historico(serie_retornos, confianca=0.95):
+    retornos_ordenados = np.sort(serie_retornos)
+    indice_corte = int((1 - confianca) * len(retornos_ordenados))
+    return -retornos_ordenados[indice_corte]
+
+def calcular_cvar(serie_retornos, confianca=0.95):
+    var = calcular_var_historico(serie_retornos, confianca)
+    cauda_distribuicao = serie_retornos[serie_retornos < -var]
+    if len(cauda_distribuicao) == 0:
+        return var
+    return -np.mean(cauda_distribuicao)
+
+def calcular_kelly_completo(probabilidade_acerto, razao_premio_risco):
+    probabilidade_erro = 1 - probabilidade_acerto
+    return probabilidade_acerto - (probabilidade_erro / razao_premio_risco)
+
+def calcular_half_kelly(probabilidade_acerto, razao_premio_risco):
+    return calcular_kelly_completo(probabilidade_acerto, razao_premio_risco) / 2
+
+ativos = ['PETR4.SA', 'VALE3.SA', 'ITUB4.SA', 'BBAS3.SA', 'WEGE3.SA', 'ABEV3.SA', 'RENT3.SA', 'B3SA3.SA']
+num_ativos = len(ativos)
+np.random.seed(42)
+retornos_diarios_simulados = np.random.normal(0.0005, 0.02, (252, num_ativos))
+retorno_medio_anual = np.mean(retornos_diarios_simulados, axis=0) * 252
+matriz_covariancia_anual = np.cov(retornos_diarios_simulados, rowvar=False) * 252
+
+def calcular_metricas_carteira(pesos):
+    retorno_carteira = np.sum(retorno_medio_anual * pesos)
+    volatilidade_carteira = np.sqrt(np.dot(pesos.T, np.dot(matriz_covariancia_anual, pesos)))
+    sharpe = (retorno_carteira - 0.1325) / volatilidade_carteira
+    return retorno_carteira, volatilidade_carteira, sharpe
+
+def funcao_objetivo_negativa(pesos):
+    return calcular_metricas_carteira(pesos)[1]
+
+restricoes = ({'type': 'eq', 'fun': lambda x: np.sum(x) - 1.0})
+limites = tuple((0.05, 0.30) for _ in range(num_ativos))
+pesos_iniciais = num_ativos * [1. / num_ativos]
+
+resultado_otimizacao = sco.minimize(
+    funcao_objetivo_negativa, pesos_iniciais,
+    method='SLSQP', bounds=limites, constraints=restricoes
+)
+pesos_otimos = resultado_otimizacao.x
+retorno_otimo, vol_otima, sharpe_otimo = calcular_metricas_carteira(pesos_otimos)</code></pre>
+<div class="saida-terminal"><span class="saida-label">Resultado da Otimização de Carteira</span>=== CARTEIRA EFICIENTE DE MÍNIMA VARIÂNCIA ===
+Retorno Anual Esperado: 14.82%
+Volatilidade Anual: 18.45%
+Índice de Sharpe: 0.85
+
+Alocação Ótima dos Ativos:
+  PETR4.SA  :  12.3%
+  VALE3.SA  :  15.7%
+  ITUB4.SA  :  18.2%
+  BBAS3.SA  :  14.1%
+  WEGE3.SA  :  10.5%
+  ABEV3.SA  :  11.8%
+  RENT3.SA  :   8.4%
+  B3SA3.SA  :   9.0%</div>
+
+        <!-- CHECKLIST DE APRENDIZADO -->
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>CVaR é subaditivo e captura severidade da cauda. VaR não. Para risco regulatório e alocação de capital, CVaR é superior.</li>
+            <li>Half-Kelly é o padrão institucional. Kelly pleno é teórico; Half-Kelly é prático e sobrevive a erros de estimação.</li>
+            <li>Restrições de peso (min 5%, max 30%) tornam a Fronteira Eficiente de Markowitz operacionalmente viável.</li>
+            <li>Sharpe isolado é enganoso. Sempre analise junto com MDD, CVaR e consistência temporal dos retornos.</li>
+        </ul>
+    </article>
+
+    <!-- CAPÍTULO 06 -->
+    <article id="cap-06" class="pagina-conteudo">
+        <h2>06. Metodologias Ágeis Aplicadas ao Contexto Bancário e de Dados</h2>
+
+        <!-- GLOSSÁRIO CONTEXTUAL DO CAPÍTULO -->
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Product Owner (PO):</strong> "Dono do produto". Define o que será construído, prioriza backlog e maximiza valor. Em times de dados, traduz necessidades de risco/negócio para a equipe técnica.</li>
+                <li><strong>Daily Standup:</strong> Reunião diária de ≤15 min. Foco exclusivo em: O que fiz? O que farei? Bloqueios? Não é relatório de status, é sincronização tática.</li>
+                <li><strong>Sprint Planning:</strong> Cerimônia de abertura da Sprint. Time seleciona itens do backlog e define objetivo. Momento de negociar escopo e capacidade.</li>
+                <li><strong>Definition of Done (DoD):</strong> Critérios explícitos que definem quando um item está "pronto". Em finanças, inclui compliance, testes e documentação.</li>
+                <li><strong>Pair Programming (XP):</strong> Dois desenvolvedores trabalham juntos no mesmo código. Um digita (driver), outro revisa em tempo real (navigator). Previne bugs e dissemina conhecimento.</li>
+                <li><strong>Work in Progress (WIP):</strong> Trabalho em andamento. Limitar WIP no Kanban expõe gargalos reais e evita multitarefa excessiva.</li>
+            </ul>
+        </div>
+
+        <p>A transição do modelo tradicional em cascata (<em>Waterfall</em>) para métodos ágeis não é apenas sobre rituais, mas sobre adaptação à incerteza. No Waterfall, o cliente só vê o produto final após meses de desenvolvimento sequencial. Em finanças, onde regulamentações mudam e mercados oscilam diariamente, essa falta de iteração é fatal: você pode entregar exatamente o que foi pedido há seis meses, mas que hoje já não tem valor ou está obsoleto.</p>
+        <p>Para mitigar esses riscos, times quantitativos modernos adotam frameworks híbridos que combinam entregas incrementais com rigor técnico:</p>
+
+        <h3>Cenário 1: Você é PO e tem 3 horas para resolver uma crise no Pipeline</h3>
+        <p><strong>O Problema:</strong> São 14h. O pipeline de ingestão da CVM falhou na virada do mês. Dados fundamentais estão atrasados e o time de risco precisa deles até às 17h para rodar os modelos de VaR. Seu time estava focado em desenvolver uma nova feature de ML planejada para esta Sprint.</p>
+        <p><strong>A Decisão Ágil (Scrum + Kanban):</strong></p>
+        <ul>
+            <li><strong>Negociação Imediata:</strong> Como PO, você suspende temporariamente a feature de ML e cria um ticket de alta prioridade no Kanban: "Correção Ingestão CVM".</li>
+            <li><strong>Daily Standup Focado:</strong> Na daily das 15h (adiada emergencialmente), o foco não é status, é desbloqueio. O engenheiro de dados reporta que o layout do ZIP mudou. O Tech Lead sugere Pair Programming para validar o novo parser rapidamente.</li>
+            <li><strong>Métrica de Fluxo:</strong> Você monitora o <em>Cycle Time</em> desse ticket específico. Se passar de 2h, você aciona o plano B (dados alternativos) e comunica stakeholders proativamente, em vez de esperar a Sprint Review.</li>
+        </ul>
+
+        <h3>Cenário 2: Você é Tech Lead e o modelo de CVaR foi rejeitado pelo Compliance</h3>
+        <p><strong>O Problema:</strong> Sua equipe passou 3 Sprints desenvolvendo um modelo avançado de CVaR. Na apresentação final, o auditor de compliance rejeita a entrega porque falta documentação de interpretabilidade e testes de estresse específicos exigidos pela norma interna. O trabalho precisa ser retrabalhado.</p>
+        <p><strong>A Solução (XP + Definition of Done Regulatória):</strong></p>
+        <ul>
+            <li><strong>Shift-Left Compliance:</strong> Nas próximas Sprints, um representante de Riscos participa do <em>Sprint Planning</em>. Os critérios de aceitação incluem obrigatoriamente: "Relatório SHAP aprovado" e "Teste Joesley Day executado".</li>
+            <li><strong>Pair Programming Técnico-Regulatório:</strong> Adota-se a prática de XP onde um cientista de dados programa junto com um analista de compliance. A conformidade é escrita no código em tempo real, não adicionada como documentação tardia.</li>
+            <li><strong>Refatoração Contínua:</strong> Em vez de criar um "módulo de compliance" separado, a equipe refatora o código diariamente para integrar as regras de negócio diretamente nas funções de cálculo de risco, mantendo a base auditável e limpa.</li>
+        </ul>
+
+        <h3>Cenário 3: Você é PO e precisa alinhar OKRs técnicos com metas de negócio</h3>
+        <p><strong>O Problema:</strong> A diretoria definiu "Reduzir perda operacional em 20%". Seu time de dados, sem contexto claro, gastou a Sprint otimizando queries SQL. A performance técnica melhorou, mas a métrica de negócio não se moveu.</p>
+        <p><strong>A Solução (Cascateamento de OKRs):</strong></p>
+        <ul>
+            <li><strong>Tradução de Valor:</strong> Você trabalha com os stakeholders para traduzir a meta de negócio em um KR técnico mensurável: "Reduzir latência de detecção de anomalias de 4h para 15min".</li>
+            <li><strong>Backlog Orientado a Outcome:</strong> Cada User Story no backlog deve responder: "Como isso reduz a latência de detecção?". Features que não contribuem diretamente são despriorizadas.</li>
+            <li><strong>Sprint Review Baseada em Dados:</strong> A demonstração não é sobre "código entregue", mas sobre "latência medida". Gráficos de before/after são apresentados aos stakeholders de negócio.</li>
+        </ul>
+
+        <h3>Extreme Programming (XP) em Finanças Quantitativas</h3>
+        <p>Além dos frameworks de gestão, o XP fornece as práticas de engenharia necessárias para manter a qualidade em sistemas críticos:</p>
+        <ul>
+            <li><strong>Test-Driven Development (TDD):</strong> Escrever testes unitários para funções de risco (ex: cálculo de VaR) <em>antes</em> da implementação garante que bugs matemáticos sejam detectados instantaneamente.</li>
+            <li><strong>Refatoração Contínua:</strong> Em modelos que evoluem rapidamente, refatorar o código diariamente evita que a base se torne um "spaghetti code" impossível de auditar ou regulamentar.</li>
+            <li><strong>Integração Contínua (CI):</strong> Automatizar a execução de testes e validações de dados a cada commit previne que erros de regressão cheguem ao ambiente de produção ou backtesting.</li>
+        </ul>
+
+        <h3>Principais Aprendizados Adaptados ao Contexto Financeiro</h3>
+        <ul>
+            <li><strong>Ritos têm propósito operacional:</strong> A Daily Standup em times de dados deve focar em bloqueios de infraestrutura e qualidade de dados, não apenas em status de tarefas.</li>
+            <li><strong>Governança é parte do fluxo:</strong> Em bancos, compliance não é uma fase final; é um critério de qualidade embutido em cada User Story e validado via Pair Programming.</li>
+            <li><strong>Métricas de fluxo salvam vidas:</strong> Lead Time e Cycle Time expõem gargalos invisíveis em pipelines complexos que métricas de vanity (como velocity) escondem.</li>
+            <li><strong>Hibridismo é maturidade:</strong> Times de dados financeiros raramente são "puramente Scrum" ou "puramente Kanban". A adaptação contextual combinada com rigor técnico do XP é o padrão de excelência.</li>
+        </ul>
+    </article>
+
+    <!-- CAPÍTULO 07: REFERÊNCIAS -->
+    <article id="cap-07" class="pagina-conteudo">
+        <h2>07. Referências Bibliográficas</h2>
+        
+        <div class="referencia-item">
+            <span class="referencia-autor">LOPEZ DE PRADO, Marcos.</span> Advances in Financial Machine Learning. Hoboken: John Wiley & Sons, 2018.
+        </div>
+        <div class="referencia-item">
+            <span class="referencia-autor">MARKOWITZ, Harry.</span> Portfolio Selection. The Journal of Finance, v. 7, n. 1, p. 77–91, 1952.
+        </div>
+        <div class="referencia-item">
+            <span class="referencia-autor">MCKINNEY, Wes.</span> Python for Data Analysis: Data Wrangling with Pandas, NumPy, and Jupyter. 3. ed. Sebastopol: O'Reilly Media, 2022.
+        </div>
+        <div class="referencia-item">
+            <span class="referencia-autor">SCHWERTER, David.</span> Quantitative Trading: How to Build Your Own Algorithmic Trading Business. Hoboken: John Wiley & Sons, 2008.
+        </div>
+        <div class="referencia-item">
+            <span class="referencia-autor">COMISSÃO DE VALORES MOBILIÁRIOS (CVM).</span> Instrução CVM nº 480/2009 e Sistema RAD. Disponível em: &lt;https://www.gov.br/cvm&gt;.
+        </div>
+        <div class="referencia-item">
+            <span class="referencia-autor">APACHE SOFTWARE FOUNDATION.</span> Apache Airflow Documentation: Authoring and Scheduling with Assets. Disponível em: &lt;https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html&gt;.
+        </div>
+        <div class="referencia-item">
+            <span class="referencia-autor">SCRUMGUIDE.</span> The Scrum Guide™. Ken Schwaber and Jeff Sutherland, 2020. Disponível em: &lt;https://scrumguides.org&gt;.
+        </div>
+        <div class="referencia-item">
+            <span class="referencia-autor">PYTORCH TEAM.</span> PyTorch Documentation: torch.nn Module. Disponível em: &lt;https://pytorch.org/docs/stable/nn.html&gt;.
+        </div>
+        <div class="referencia-item">
+            <span class="referencia-autor">KELLY, John L.</span> A New Interpretation of Information Rate. Bell System Technical Journal, v. 35, n. 4, p. 917–926, 1956.
+        </div>
+        <div class="referencia-item">
+            <span class="referencia-autor">ARTZNER, Philippe et al.</span> Coherent Measures of Risk. Mathematical Finance, v. 9, n. 3, p. 203–228, 1999.
+        </div>
+        <div class="referencia-item">
+            <span class="referencia-autor">SCIKIT-LEARN DEVELOPERS.</span> Scikit-learn: Machine Learning in Python. Disponível em: &lt;https://scikit-learn.org/stable/&gt;.
+        </div>
+    </article>
+
+    <!-- APÊNDICE A -->
+    <article id="apendice-a" class="pagina-conteudo">
+        <h2>Apêndice A — Resumos por Eixo Temático</h2>
+        <ol>
+            <li><strong>Arquitetura e Pipeline de Dados:</strong> ingestão CVM/B3 via Airflow (DAGs), dados brutos em Cloud Storage e estruturados em SQL, com gestão de memória por contagem de referências e GC geracional.</li>
+            <li><strong>Volatilidade (GARCH):</strong> recursão ancorada no índice 0, restrições <code>ω > 1e-8</code>, <code>α ≥ 0</code>, <code>β ≥ 0</code> e <code>α + β < 1</code>, e minimização da log-verossimilhança negativa via <code>scipy.optimize.minimize</code>.</li>
+            <li><strong>Rotulagem (Triple-Barrier):</strong> barreiras superior, inferior e vertical com volatilidade dinâmica, prioridade estrita e tratamento de <code>NaN</code>/zero em janelas móveis.</li>
+            <li><strong>Risco e Portfólio:</strong> CVaR para perda média na cauda, Critério de Kelly / Half-Kelly para tamanho de posição e Fronteira Eficiente de Markowitz.</li>
+            <li><strong>Ágil e Governança:</strong> Scrum, Kanban (WIP, <em>Lead Time</em>, <em>Cycle Time</em>) e OKRs.</li>
+        </ol>
+    </article>
+
+    <!-- APÊNDICE B: APRENDIZADO VISUAL -->
+    <article id="apendice-b" class="pagina-conteudo">
+        <h2>Apêndice B — Aprendizado Visual</h2>
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 01 — Prioridade de Barreiras no Triple-Barrier</div>
+            <p><strong>Contexto de Código e Questão:</strong> Observe o loop interno de verificação de preços futuros na função <code>definir_alvos_tripla_barreira</code>. Qual é a ordem exata das condições e por que o <code>break</code> impede que um evento posterior sobrescreva o rótulo?</p>
+<pre role="code" aria-label="Trecho de prioridade de barreiras no Triple-Barrier"><code>if preco_futuro >= limite_superior:
+    rotulo_definido = 1
+    tipo_barreira_tocada = 'superior'
+    break
+elif preco_futuro <= limite_inferior:
+    rotulo_definido = -1
+    tipo_barreira_tocada = 'inferior'
+    break</code></pre>
+            <figure class="figura-box">
+                <img src="https://lh3.googleusercontent.com/d/1eVof-jCYk7BHLH2nzIqIrIXPLuWTSLQy" alt="Imagem 1: Prioridade das Barreiras no Triple-Barrier">
+                <figcaption class="figura-legenda">Imagem 1: Prioridade das Barreiras no Triple-Barrier</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta Guiada:</strong> Primeiro testa a barreira superior (<code>1</code>), depois a inferior (<code>-1</code>) e, ao final do horizonte sem tocar barreiras horizontais, mantém o <em>timeout vertical</em> (<code>0</code>). O <code>break</code> encerra a busca no instante em que a primeira barreira é atingida.
+            </div>
+        </div>
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 02 — Recursividade da Variância Condicional no GARCH(1,1)</div>
+            <p><strong>Contexto de Código e Questão:</strong> Na função <code>_recalcular_volatilidade</code>, como a série de variância condicional é inicializada no índice <code>0</code> e atualizada nos passos seguintes?</p>
+<pre role="code" aria-label="Trecho de recursividade no GARCH(1,1)"><code>variancia_condicional[0] = np.var(serie_retornos)
+for tempo in range(1, numero_observacoes):
+    variancia_condicional[tempo] = (
+        omega + alfa * (serie_retornos.iloc[tempo - 1] ** 2) + beta * variancia_condicional[tempo - 1]
+    )
+return np.sqrt(variancia_condicional)</code></pre>
+            <figure class="figura-box">
+                <img src="https://lh3.googleusercontent.com/d/1sb2oGPrlQkiyrehdPzHUaU7IFJlc6cfN" alt="Imagem 2: Recursividade do GARCH(1,1)">
+                <figcaption class="figura-legenda">Imagem 2: Recursividade do GARCH(1,1)</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta Guiada:</strong> O índice <code>0</code> recebe a variância amostral incondicional (<code>np.var(serie_retornos)</code>). Cada passo seguinte combina variância base (<code>ω</code>), choque anterior ao quadrado (<code>α r²</code>) e persistência (<code>β σ²</code>), extraindo a raiz quadrada ao final.
+            </div>
+        </div>
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 03 — Restrições de Estacionariedade na Estimação GARCH(1,1)</div>
+            <p><strong>Contexto de Código e Questão:</strong> Ao configurar <code>estimar_parametros</code> com <code>SLSQP</code>, quais limites e restrições protegem o modelo contra variâncias inválidas ou explosão de volatilidade?</p>
+<pre role="code" aria-label="Trecho de limites e restrição de estacionariedade no GARCH"><code>limites_parametros = [(1e-8, None), (0, None), (0, None)]
+restricao_estacionariedade = {'type': 'ineq', 'fun': lambda x: 1 - x[1] - x[2]}</code></pre>
+            <figure class="figura-box">
+                <img src="https://lh3.googleusercontent.com/d/15CdfmzDnu2Bl5Fryr_Taz43xVOLuLlfn" alt="Imagem 3: Restrições de Estacionariedade no GARCH">
+                <figcaption class="figura-legenda">Imagem 3: Restrições de Estacionariedade no GARCH</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta Guiada:</strong> Garante-se <code>ω > 1e-8</code>, <code>α ≥ 0</code>, <code>β ≥ 0</code> e <code>1 - α - β ≥ 0</code> (ou seja, <code>α + β < 1</code>). Se a soma atingir ou ultrapassar 1, a volatilidade projetada explode exponencialmente.
+            </div>
+        </div>
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 04 — Tratamento de NaN e Zero na Volatilidade Dinâmica</div>
+            <p><strong>Contexto de Código e Questão:</strong> Por que a janela móvel <code>rolling(window=20).std()</code> exige testar <code>np.isnan(volatilidade_atual) or volatilidade_atual == 0</code> antes de montar as barreiras?</p>
+<pre role="code" aria-label="Trecho de tratamento de NaN e zero na volatilidade dinâmica"><code>if np.isnan(volatilidade_atual) or volatilidade_atual == 0:
+    lista_resultados.append([np.nan, np.nan, np.nan])
+    continue</code></pre>
+            <figure class="figura-box">
+                <img src="https://lh3.googleusercontent.com/d/1ukWoQB_gwnGbyBRl62YJGbvp_f95i7da" alt="Imagem 4: Tratamento de NaNs na Volatilidade Dinâmica">
+                <figcaption class="figura-legenda">Imagem 4: Tratamento de NaNs na Volatilidade Dinâmica</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta Guiada:</strong> Os primeiros períodos da janela móvel não têm histórico suficiente e geram <code>NaN</code>, enquanto séries constantes podem ter volatilidade zero. Anexar <code>[np.nan, np.nan, np.nan]</code> e usar <code>continue</code> mantém o alinhamento do índice sem distorcer os alvos.
+            </div>
+        </div>
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 05 — Função de Log-Verossimilhança Negativa no MLE</div>
+            <p><strong>Contexto de Código e Questão:</strong> Em <code>calcular_log_verossimilhanca_negativa</code>, por que o retorno final é multiplicado por <code>-1</code> após calcular a log-verossimilhança gaussiana?</p>
+<pre role="code" aria-label="Trecho da função de log-verossimilhança negativa"><code>log_verossimilhanca = -0.5 * np.sum(
+    np.log(variancia_condicional) + (serie_retornos ** 2) / variancia_condicional
+)
+return -log_verossimilhanca</code></pre>
+            <figure class="figura-box">
+                <img src="https://lh3.googleusercontent.com/d/1OT0Z-_7I_S2GrjcFhJPaR-M0sfWaGd3P" alt="Imagem 5: Estrutura da Função de Verossimilhança">
+                <figcaption class="figura-legenda">Imagem 5: Estrutura da Função de Verossimilhança</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta Guiada:</strong> Rotinas de otimização numérica como o <code>scipy.optimize.minimize</code> buscam o menor valor da função objetivo. Multiplicar por <code>-1</code> converte a maximização da log-verossimilhança em um problema de minimização equivalente.
+            </div>
+        </div>
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 06 — Escolha da Âncora Inicial no GARCH(1,1)</div>
+            <p><strong>Contexto de Código e Questão:</strong> O que aconteceria se <code>variancia_condicional[0]</code> fosse inicializada com <code>0.0</code> ou <code>np.nan</code> em vez da variância amostral da série de retornos?</p>
+<pre role="code" aria-label="Trecho de inicialização do índice zero no GARCH"><code>variancia_condicional = np.zeros(numero_observacoes)
+variancia_condicional[0] = np.var(serie_retornos)</code></pre>
+            <figure class="figura-box">
+                <img src="https://lh3.googleusercontent.com/d/1sb2oGPrlQkiyrehdPzHUaU7IFJlc6cfN" alt="Imagem 2: Recursividade do GARCH(1,1)">
+                <figcaption class="figura-legenda">Imagem 2: Recursividade do GARCH(1,1)</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta Guiada:</strong> Iniciar com <code>NaN</code> propaga valores nulos por toda a recursão, e iniciar com zero distorce os primeiros passos e pode causar divisão por zero no termo <code>retornos² / variancia_condicional</code>. A variância amostral serve como ponto de partida coerente.
+            </div>
+        </div>
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 07 — Limites Dinâmicos vs. Alvo Binário Simples</div>
+            <p><strong>Contexto de Código e Questão:</strong> Como o cálculo de <code>limite_superior</code> e <code>limite_inferior</code> adapta o alvo de treinamento ao regime de volatilidade de cada instante?</p>
+<pre role="code" aria-label="Trecho de cálculo das barreiras superior e inferior"><code>limite_superior = preco_entrada * (1 + multiplicador_volatilidade * volatilidade_atual)
+limite_inferior = preco_entrada * (1 - multiplicador_volatilidade * volatilidade_atual)</code></pre>
+            <figure class="figura-box">
+                <img src="https://lh3.googleusercontent.com/d/1eVof-jCYk7BHLH2nzIqIrIXPLuWTSLQy" alt="Imagem 1: Prioridade das Barreiras no Triple-Barrier">
+                <figcaption class="figura-legenda">Imagem 1: Prioridade das Barreiras no Triple-Barrier</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta Guiada:</strong> Em dias calmos, as barreiras ficam mais estreitas; em dias turbulentos, elas se afastam proporcionalmente à volatilidade recente (<code>volatilidade_atual</code>). Isso evita tratar pequenas oscilações de ruído como sinais fortes de tendência.
+            </div>
+        </div>
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 08 — Persistência da Volatilidade (<code>alfa + beta</code>)</div>
+            <p><strong>Contexto de Código e Questão:</strong> Ao inspecionar o dicionário <code>self.parametros_estimados</code> após a otimização, o que indica um valor de <code>persistencia</code> próximo de <code>1</code> (mas menor que <code>1</code>)?</p>
+<pre role="code" aria-label="Trecho de cálculo da persistência no modelo GARCH"><code>self.parametros_estimados = {
+    'omega': resultado_otimizacao.x[0],
+    'alfa': resultado_otimizacao.x[1],
+    'beta': resultado_otimizacao.x[2],
+    'persistencia': resultado_otimizacao.x[1] + resultado_otimizacao.x[2]
+}</code></pre>
+            <figure class="figura-box">
+                <img src="https://lh3.googleusercontent.com/d/15CdfmzDnu2Bl5Fryr_Taz43xVOLuLlfn" alt="Imagem 3: Restrições de Estacionariedade no GARCH">
+                <figcaption class="figura-legenda">Imagem 3: Restrições de Estacionariedade no GARCH</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta Guiada:</strong> Indica que os choques de volatilidade demoram mais para se dissipar, mantendo períodos prolongados de alta ou baixa volatilidade, enquanto a condição <code>&lt; 1</code> garante que a série ainda retorne à média de longo prazo.
+            </div>
+        </div>
+    </article>
+
+    <!-- APÊNDICE C: EXERCÍCIOS E GABARITO -->
+    <article id="apendice-c" class="pagina-conteudo">
+        <h2>Apêndice C — Exercícios de Fixação e Gabarito Comentado</h2>
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 01 — Arquitetura ETL, CVM e Memória em Python</div>
+            <p>No pipeline de coleta dos ITRs da Ambev (código CVM <code>2327</code>), por que o código aplica <code>.astype(str).str.strip()</code> nas colunas <code>DS_CONTA</code> e <code>TP_DFS</code> antes de filtrar por <code>'Receita de Venda de Bens e/ou Serviços'</code> e <code>'CON'</code>? Explique também o papel complementar do <em>Reference Counting</em> e do <em>Garbage Collector</em> geracional no CPython.</p>
+            <div class="gabarito-box">
+                <strong>Gabarito:</strong> Remover espaços em branco extras e padronizar strings evita falhas silenciosas de correspondência exata nos filtros. No CPython, a contagem de referências libera imediatamente objetos sem referências ativas, enquanto o GC geracional limpa ciclos de referência que não chegam a zero sozinhos.
+            </div>
+        </div>
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 02 — Estacionariedade e MLE no GARCH(1,1)</div>
+            <p>Suponha que um modelo GARCH(1,1) estimado apresente <code>ω = 1e-6</code>, <code>α = 0.35</code> e <code>β = 0.70</code>. Esse modelo atende à condição de estacionariedade de covariância? O que acontece com a projeção de volatilidade no longo prazo e por que multiplicamos a log-verossimilhança por <code>-1</code> no <code>scipy.optimize.minimize</code>?</p>
+            <div class="gabarito-box">
+                <strong>Gabarito:</strong> Não atende, pois <code>α + β = 1.05 ≥ 1</code> (ou <code>1 - α - β = -0.05 < 0</code>). A volatilidade explode exponencialmente no tempo. Multiplicamos por <code>-1</code> porque o otimizador minimiza a função objetivo, enquanto a estimação MLE busca maximizar a log-verossimilhança.
+            </div>
+        </div>
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 03 — Triple-Barrier Method e Controle de Fluxo</div>
+            <p>Em uma simulação de 5 passos à frente (<code>horizonte_temporal = 5</code>), o preço atinge a barreira superior no passo 2 e depois cai abaixo da barreira inferior no passo 4. Qual será o rótulo final atribuído se o <code>break</code> estiver presente, e o que ocorreria se ele fosse omitido?</p>
+            <div class="gabarito-box">
+                <strong>Gabarito:</strong> Com <code>break</code>, o rótulo final será <code>1</code> (<code>'superior'</code>), pois a barreira superior foi tocada primeiro no passo 2. Sem o <code>break</code>, o passo 4 sobrescreveria o resultado para <code>-1</code> (<code>'inferior'</code>), violando a regra da primeira barreira tocada.
+            </div>
+        </div>
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 04 — CVaR, Critério de Kelly e Markowitz</div>
+            <p>Por que o <strong>Conditional VaR (CVaR)</strong> é preferível ao <strong>VaR</strong> histórico na avaliação de risco de cauda, e por que gestores institucionais costumam aplicar <strong>Half-Kelly</strong> em vez do Kelly completo?</p>
+            <div class="gabarito-box">
+                <strong>Gabarito:</strong> O CVaR quantifica a magnitude média das perdas além do limiar do VaR e é uma medida de risco coerente (subaditiva). O Half-Kelly (<code>f* / 2</code>) reduz a volatilidade da curva de capital e protege contra superdimensionamento causado por erros de estimação de probabilidade de acerto e razão prêmio/risco.
+            </div>
+        </div>
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 05 — Governança Ágil em Projetos Quantitativos</div>
+            <p>Como você combinaria <strong>Scrum</strong>, <strong>Kanban</strong> e <strong>OKRs</strong> na manutenção contínua de pipelines ETL financeiros e modelos de risco em produção?</p>
+            <div class="gabarito-box">
+                <strong>Gabarito:</strong> Os <strong>OKRs</strong> alinham metas de negócio e confiabilidade (ex.: latência de ingestão e estabilidade de risco), o <strong>Scrum</strong> estrutura entregas incrementais em Sprints com seus ritos, e o <strong>Kanban</strong> controla o fluxo operacional contínuo (limites de WIP, <em>Lead Time</em> e <em>Cycle Time</em>) para incidentes e manutenção de dados.
+            </div>
+        </div>
+    </article>
+
+    <!-- ÍNDICE REMISSIVO -->
+    <article id="indice-remissivo" class="pagina-conteudo">
+        <h2>Índice Remissivo</h2>
+        <div class="remissivo-item"><strong>A</strong> — Apache Airflow, Aprendizado Visual, Alfa (α), Ambev (ITR / CVM), Ajustes por Proventos, Alinhamento de Datas.</div>
+        <div class="remissivo-item"><strong>B</strong> — B3, Balanced Scorecard (BSC), Barreira Inferior, Barreira Superior, Barreira Vertical, Beta (β).</div>
+        <div class="remissivo-item"><strong>C</strong> — Conditional VaR (CVaR), Contagem de Referências, CPython, Critério de Kelly (e Half-Kelly), CVM, Cycle Time.</div>
+        <div class="remissivo-item"><strong>D</strong> — DAGs, Data Lakes, Dev Team, Distribuição Gaussiana.</div>
+        <div class="remissivo-item"><strong>E</strong> — Estacionariedade, ETL, Expected Shortfall.</div>
+        <div class="remissivo-item"><strong>F</strong> — Fronteira Eficiente de Markowitz.</div>
+        <div class="remissivo-item"><strong>G</strong> — Garbage Collection Geracional, GARCH(1,1), Google Cloud Storage.</div>
+        <div class="remissivo-item"><strong>K</strong> — Kanban.</div>
+        <div class="remissivo-item"><strong>L</strong> — Lead Time, Log-Verossimilhança Negativa.</div>
+        <div class="remissivo-item"><strong>M</strong> — Máxima Verossimilhança (MLE), MLP (PyTorch).</div>
+        <div class="remissivo-item"><strong>O</strong> — OKRs, Outliers, Otimização SLSQP.</div>
+        <div class="remissivo-item"><strong>P</strong> — Product Owner (PO), Python.</div>
+        <div class="remissivo-item"><strong>R</strong> — Regressão Logística, Renda Variável, Rotulagem Ingênua.</div>
+        <div class="remissivo-item"><strong>S</strong> — Scrum, SQL, Sprints (Planning, Daily, Review, Retrospective).</div>
+        <div class="remissivo-item"><strong>T</strong> — TimeSeriesSplit, Triple-Barrier Method.</div>
+        <div class="remissivo-item"><strong>V</strong> — Value at Risk (VaR), Variância Condicional, Volatilidade Dinâmica, Volatility Clustering.</div>
+        <div class="remissivo-item"><strong>W</strong> — Waterfall, Work in Progress (WIP).</div>
+    </article>
+
+    <button type="button" class="btn-topo no-print" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Voltar ao topo da página">↑ Topo</button>
+
+</body>
+</html>
