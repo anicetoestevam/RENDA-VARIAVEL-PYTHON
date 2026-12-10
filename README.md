@@ -14,7 +14,7 @@ Este repositório contém o E-book definitivo desenvolvido para bootcamps instit
 O arquivo `E-BOOK-RENDA-VARIÁVEL-PYTHON.html` é uma aplicação web autossuficiente (single-file) que inclui:
 
 - **Capa e Sumário Navegável:** Design profissional com paleta Slate/Navy/Dourado e tipografia Inter/JetBrains Mono.
-- **7 Capítulos Completos:** Do básico de Python à gestão de risco avançada.
+- **6 Capítulos Resumidos:** Do básico de Python à gestão de risco avançada.
 - **Códigos Limpos e Didáticos:** Variáveis em português, sem comentários excessivos, focados na lógica algorítmica.
 - **Saídas de Terminal Simuladas:** Blocos `.saida-terminal` mostrando exatamente o que o aluno deve esperar ao rodar cada script (logs de Airflow, dicionários GARCH, relatórios de treino MLP, alocação de carteira).
 - **Apêndices Interativos:** Gabaritos comentados, questões visuais de fluxo lógico e índice remissivo.
@@ -42,7 +42,6 @@ Basta abrir o arquivo `E-BOOK-RENDA-VARIÁVEL-PYTHON.html` em qualquer navegador
 
 ## 📜 Licença e Atribuição
 
-Material desenvolvido a partir da consolidação de bootcamps institucionais. Destinado exclusivamente para fins educacionais e de capacitação profissional.
+Material desenvolvido a partir de bibliografias, sendo destinado exclusivamente para fins educacionais e de capacitação profissional.
 
 ---
-*Desenvolvido com foco na excelência técnica e na formação de profissionais híbridos para o mercado financeiro contemporâneo.*
