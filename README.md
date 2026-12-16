@@ -109,7 +109,7 @@ Verificado com Python 3.12, pandas 3.0, NumPy 2.5 e scikit-learn 1.9. As célula
 
 ## Dependências externas do e-book
 
-O HTML precisa de internet para exibir os **13 diagramas do Apêndice A** (carregados do Google Drive) e as fontes Inter e JetBrains Mono (Google Fonts). Se o compartilhamento do Drive for removido ou restrito, as imagens deixam de aparecer; sem as fontes, o navegador usa as padrão. Para tornar o e-book autônomo, baixe as imagens para uma pasta `imagens/` e troque os endereços no HTML. O e-book também referencia um notebook no Google Colab.
+O HTML precisa de internet para exibir os **13 diagramas do Apêndice A** (carregados do Google Drive) e as fontes Inter e JetBrains Mono (Google Fonts). Se o compartilhamento do Drive for removido ou restrito, as imagens deixam de aparecer; sem as fontes, o navegador usa as padrão. 
 
 ## Referências principais
 
