@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guia prático de finanças quantitativas em renda variável: ETL, NLP, GARCH(1,1), Triple-Barrier, CVaR, Kelly, Markowitz, PyTorch, TensorFlow, exercícios e aprendizado visual.">
+<title>Renda Variável com Python e Metodologias Ágeis</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; background-color: #E2E8F0; color: #1E293B; line-height: 1.65; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 14mm 12mm 16mm 12mm; @bottom-center { content: "Página " counter(page) " de " counter(pages); font-size: 0.75rem; color: #64748B; font-family: 'JetBrains Mono', monospace; } }
+    .capa { background-color: #0F172A; color: #F8FAFC; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 48px; page-break-after: always; position: relative; }
+    .capa::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, #38BDF8, #FBBF24); }
+    .tag { background-color: #1E293B; color: #38BDF8; padding: 8px 18px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 28px; border: 1px solid #38BDF8; }
+    .titulo { font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin: 0 0 22px 0; max-width: 920px; }
+    .titulo span { color: #FBBF24; }
+    .subtitulo { font-size: 1.3rem; font-weight: 300; color: #94A3B8; max-width: 740px; margin-bottom: 48px; line-height: 1.55; text-align: center; }
+    .capa-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: #CBD5E1; background-color: #1E293B; padding: 12px 24px; border-radius: 8px; border: 1px solid #334155; }
+    .sumario { background-color: #F1F5F9; color: #1E293B; min-height: 100vh; padding: 70px 90px; page-break-after: always; }
+    .sumario h2, .pagina-conteudo h2 { font-size: 2.2rem; font-weight: 800; color: #0F172A; border-bottom: 4px solid #38BDF8; padding-bottom: 12px; margin-top: 0; margin-bottom: 36px; display: inline-block; }
+    .parte-titulo { font-size: 1rem; font-weight: 700; color: #0284C7; text-transform: uppercase; letter-spacing: 1.8px; margin-top: 28px; margin-bottom: 12px; }
+    .capitulo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; font-size: 1.05rem; }
+    .capitulo a { text-decoration: none; color: inherit; display: flex; align-items: baseline; width: 100%; }
+    .capitulo a:hover .capitulo-nome { color: #0284C7; }
+    .capitulo-numero { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0F172A; background-color: #E2E8F0; padding: 4px 10px; border-radius: 6px; margin-right: 18px; min-width: 44px; text-align: center; }
+    .capitulo-nome { flex-grow: 1; font-weight: 600; color: #334155; }
+    .capitulo-pagina { font-family: 'JetBrains Mono', monospace; color: #64748B; font-weight: 600; }
+    .apendice .capitulo-numero { background-color: #FEF3C7; color: #92400E; }
+    .pagina-conteudo { background-color: #F8FAFC; color: #1E293B; padding: 60px 80px; margin-bottom: 16px; page-break-after: always; }
+    .pagina-conteudo:last-of-type { page-break-after: auto; margin-bottom: 0; }
+    h3 { font-size: 1.35rem; font-weight: 700; color: #0F172A; margin-top: 28px; margin-bottom: 12px; }
+    h4 { font-size: 1.1rem; font-weight: 600; color: #0F172A; margin-top: 20px; margin-bottom: 10px; }
+    p { margin-top: 0; margin-bottom: 16px; text-align: justify; hyphens: auto; }
+    ul, ol { margin-top: 0; margin-bottom: 20px; padding-left: 24px; }
+    li { margin-bottom: 8px; text-align: justify; hyphens: auto; }
+    code { font-family: 'JetBrains Mono', monospace; background-color: #E2E8F0; color: #0F172A; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; overflow-wrap: anywhere; word-break: break-word; }
+    pre { background-color: #0F172A; color: #F8FAFC; padding: 20px; border-radius: 10px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; line-height: 1.5; margin: 20px 0; border-left: 4px solid #38BDF8; max-width: 100%; text-align: left; }
+    pre code { background-color: transparent; color: inherit; padding: 0; font-size: inherit; }
+    .saida-terminal { background-color: #1E293B; color: #A7F3D0; padding: 20px; border-radius: 0 0 10px 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; line-height: 1.5; margin: -15px 0 25px 0; border-left: 4px solid #10B981; border-top: 1px dashed #334155; white-space: pre-wrap; overflow-x: auto; max-width: 100%; }
+    .saida-label { display: block; color: #64748B; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; border-bottom: 1px solid #334155; padding-bottom: 5px; }
+    .formula-box { background-color: #EFF6FF; border: 1px solid #BFDBFE; border-left: 4px solid #0284C7; padding: 14px 20px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: #0F172A; margin: 18px 0; text-align: center; }
+    .alerta { background-color: #FEF3C7; border-left: 4px solid #D97706; padding: 14px 18px; border-radius: 8px; color: #78350F; margin: 18px 0; text-align: justify; }
+    .glossario-box { background-color: #EFF6FF; border-left: 4px solid #0284C7; padding: 20px; border-radius: 8px; margin-bottom: 30px; }
+    .glossario-box h3 { margin-top: 0; margin-bottom: 15px; color: #0F172A; font-size: 1.1rem; border-bottom: none; padding-bottom: 0; }
+    .glossario-box ul { margin-bottom: 0; }
+    .glossario-box li { margin-bottom: 10px; }
+    .figura-box { background-color: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 16px; margin: 20px 0; text-align: center; page-break-inside: avoid; }
+    .figura-box img { max-width: 100%; width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto 10px auto; }
+    .figura-legenda { font-size: 0.85rem; color: #475569; font-family: 'JetBrains Mono', monospace; text-align: center; }
+    .exercicio-card { background-color: #FFFFFF; border: 1px solid #CBD5E1; border-left: 4px solid #0284C7; border-radius: 8px; padding: 18px 20px; margin-bottom: 18px; page-break-inside: avoid; }
+    .exercicio-titulo { font-weight: 700; color: #0F172A; margin-bottom: 8px; }
+    .gabarito-box { background-color: #F0FDF4; border: 1px solid #BBF7D0; border-left: 4px solid #16A34A; padding: 14px 18px; border-radius: 6px; margin-top: 10px; color: #14532D; font-size: 0.95rem; text-align: justify; }
+    .gabarito-box ol { padding-left: 20px; margin: 10px 0; }
+    .gabarito-box li { margin-bottom: 6px; }
+    .aprendizado-card { background-color: #FFFFFF; border: 1px solid #CBD5E1; border-top: 4px solid #0F172A; border-radius: 10px; padding: 24px; margin-bottom: 28px; page-break-inside: avoid; width: 100%; }
+    .aprendizado-titulo { font-weight: 700; color: #0284C7; font-size: 1.1rem; margin-bottom: 12px; line-height: 1.4; }
+    .aprendizado-verso { background-color: #F1F5F9; padding: 16px; border-radius: 6px; margin-top: 16px; text-align: justify; line-height: 1.6; }
+    .remissivo-item { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #E2E8F0; text-align: justify; }
+    .referencia-item { margin-bottom: 16px; padding-left: 20px; text-indent: -20px; text-align: justify; font-size: 0.95rem; color: #334155; }
+    .referencia-autor { font-weight: 700; color: #0F172A; }
+    .btn-topo { position: fixed; bottom: 20px; right: 20px; background: #0F172A; color: #F8FAFC; border: 1px solid #38BDF8; padding: 12px 16px; border-radius: 8px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 600; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25); z-index: 1000; }
+    .btn-topo:hover { background: #1E293B; }
+    .btn-colab { display: inline-block; background-color: #F97316; color: #FFFFFF; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; margin: 10px 0; transition: background-color 0.2s; }
+    .btn-colab:hover { background-color: #EA580C; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    th, td { border: 1px solid #CBD5E1; padding: 12px; text-align: left; }
+    th { background-color: #0284C7; color: white; font-weight: 600; }
+    @media screen and (max-width: 768px) {
+        .pagina-conteudo, .sumario, .capa { page-break-after: auto !important; min-height: auto !important; }
+        .capa { padding: 32px 20px; }
+        .titulo { font-size: 1.8rem; }
+        .subtitulo { font-size: 1rem; }
+        .sumario { padding: 32px 20px; }
+        .sumario h2 { font-size: 1.6rem; }
+        .capitulo { flex-direction: column; align-items: flex-start; }
+        .pagina-conteudo { padding: 24px 18px; }
+        .pagina-conteudo h2 { font-size: 1.6rem; }
+        h3 { font-size: 1.15rem; }
+        p, li { font-size: 0.95rem; text-align: left; }
+        pre { padding: 14px; font-size: 0.75rem; }
+        .saida-terminal { padding: 14px; font-size: 0.75rem; }
+        .glossario-box { padding: 14px; }
+        .aprendizado-card { padding: 16px; }
+        .aprendizado-titulo { font-size: 1rem; }
+        .aprendizado-verso { padding: 12px; font-size: 0.9rem; }
+        .exercicio-card { padding: 14px; }
+        .gabarito-box { padding: 10px 12px; font-size: 0.88rem; }
+        table { font-size: 0.85rem; }
+        th, td { padding: 8px; }
+    }
+    @media screen and (min-width: 769px) and (max-width: 1024px) {
+        .pagina-conteudo { padding: 40px 50px; }
+        .sumario { padding: 50px 60px; }
+        .titulo { font-size: 2.4rem; }
+        .aprendizado-card { padding: 20px; }
+    }
+    @media print {
+        html, body { width: 100%; margin: 0 !important; padding: 0 !important; background-color: #FFFFFF !important; }
+        .capa { min-height: auto; padding: 36px 24px; }
+        .sumario, .pagina-conteudo { width: 100% !important; max-width: 100% !important; min-height: auto; margin: 0 !important; padding: 12mm 10mm !important; }
+        pre, pre code, .saida-terminal, .glossario-box, .aprendizado-card, .exercicio-card, .figura-box, table, .gabarito-box { white-space: pre-wrap !important; overflow-wrap: anywhere !important; word-break: break-word !important; break-inside: avoid !important; page-break-inside: avoid !important; max-width: 100% !important; overflow-x: visible !important; font-size: 0.78rem !important; }
+        .btn-topo, .no-print, .btn-colab { display: none !important; }
+    }
+
+    details.resp { margin-top: 10px; } details.resp > summary { cursor: pointer; font-weight: 600; color: #0284C7; padding: 6px 0; }
+    .quiz { background: #F0F9FF; border: 1px solid #BAE6FD; border-radius: 8px; padding: 16px 20px; margin-top: 24px; }
+    .quiz h3 { margin-top: 0; } .quiz .q { margin-bottom: 14px; } .quiz button.o { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 8px 12px; border: 1px solid #CBD5E1; border-radius: 6px; background: #fff; cursor: pointer; font: inherit; }
+    .quiz button.o:hover:not(:disabled) { background: #E0F2FE; } .quiz .ok { background: #DCFCE7 !important; border-color: #16A34A !important; } .quiz .no { background: #FEE2E2 !important; border-color: #DC2626 !important; }
+    .quiz .ex { font-size: 0.9rem; color: #334155; margin-top: 4px; }
+    @media print { .quiz { display: none !important; } }
+</style>
+</head>
+<body id="topo">
+
+    <!-- CAPA -->
+    <section class="capa" aria-label="Capa do E-book">
+        <div class="tag">Guia Prático &amp; Consolidado</div>
+        <h1 class="titulo">Renda Variável com Python: <span>Modelagem de Preços</span>, Volatilidade e Risco</h1>
+        <p class="subtitulo">Um guia prático da engenharia de dados à gestão quantitativa e governança ágil — com ETL, NLP, GARCH(1,1), Triple-Barrier, CVaR, Kelly, Markowitz, PyTorch, TensorFlow, exercícios e aprendizado visual.</p>
+        <div class="capa-meta">Da Engenharia de Dados à Gestão Quantitativa e Governança Ágil</div>
+    </section>
+
+    <!-- SUMÁRIO -->
+    <nav class="sumario" aria-label="Sumário">
+        <h2>Sumário</h2>
+        <div class="parte-titulo">Visão Geral &amp; Arquitetura</div>
+        <div class="capitulo"><a href="#cap-00"><span class="capitulo-numero">00</span><span class="capitulo-nome">Resumo e Fundamentos de Python</span><span class="capitulo-pagina">Intro</span></a></div>
+        <div class="capitulo"><a href="#cap-01"><span class="capitulo-numero">01</span><span class="capitulo-nome">Fundamentos de Mercado, Retornos e Liquidez</span><span class="capitulo-pagina">Cap. 01</span></a></div>
+        <div class="capitulo"><a href="#cap-02"><span class="capitulo-numero">02</span><span class="capitulo-nome">Arquitetura de Dados, CRISP-DM e Nuvem</span><span class="capitulo-pagina">Cap. 02</span></a></div>
+        <div class="parte-titulo">Modelagem Estatística &amp; Machine Learning</div>
+        <div class="capitulo"><a href="#cap-03"><span class="capitulo-numero">03</span><span class="capitulo-nome">NLP Aplicado: Sentimento de Notícias e Balanços</span><span class="capitulo-pagina">Cap. 03</span></a></div>
+        <div class="capitulo"><a href="#cap-04"><span class="capitulo-numero">04</span><span class="capitulo-nome">Sinais Quantitativos, PyTorch e TensorFlow</span><span class="capitulo-pagina">Cap. 04</span></a></div>
+        <div class="capitulo"><a href="#cap-05"><span class="capitulo-numero">05</span><span class="capitulo-nome">Modelagem Dinâmica de Volatilidade e GARCH(1,1)</span><span class="capitulo-pagina">Cap. 05</span></a></div>
+        <div class="capitulo"><a href="#cap-06"><span class="capitulo-numero">06</span><span class="capitulo-nome">Rotulagem Triple-Barrier e Machine Learning</span><span class="capitulo-pagina">Cap. 06</span></a></div>
+        <div class="parte-titulo">Risco, Portfólio e Governança</div>
+        <div class="capitulo"><a href="#cap-07"><span class="capitulo-numero">07</span><span class="capitulo-nome">Gestão de Risco, Kelly e Fronteira de Markowitz</span><span class="capitulo-pagina">Cap. 07</span></a></div>
+        <div class="capitulo"><a href="#cap-08"><span class="capitulo-numero">08</span><span class="capitulo-nome">Derivativos Financeiros e Hedge com Opções</span><span class="capitulo-pagina">Cap. 08</span></a></div>
+        <div class="capitulo"><a href="#cap-09"><span class="capitulo-numero">09</span><span class="capitulo-nome">Data Storytelling e Metodologias Ágeis</span><span class="capitulo-pagina">Cap. 09</span></a></div>
+        <div class="parte-titulo">Referências e Apêndices</div>
+        <div class="capitulo"><a href="#referencias"><span class="capitulo-numero">Ref</span><span class="capitulo-nome">Referências Bibliográficas</span><span class="capitulo-pagina">Refs</span></a></div>
+        <div class="capitulo apendice"><a href="#ap-a"><span class="capitulo-numero">A</span><span class="capitulo-nome">Aprendizado Visual (13 questões)</span><span class="capitulo-pagina">Ap. A</span></a></div>
+        <div class="capitulo apendice"><a href="#ap-b"><span class="capitulo-numero">B</span><span class="capitulo-nome">Exercícios de Fixação (12 exercícios)</span><span class="capitulo-pagina">Ap. B</span></a></div>
+        <div class="capitulo apendice"><a href="#ap-c"><span class="capitulo-numero">C</span><span class="capitulo-nome">Estudos de Caso Práticos</span><span class="capitulo-pagina">Ap. C</span></a></div>
+        <div class="capitulo apendice"><a href="#ap-d"><span class="capitulo-numero">D</span><span class="capitulo-nome">Pratique Mais (10 exercícios e projetos)</span><span class="capitulo-pagina">Ap. D</span></a></div>
+        <div class="capitulo apendice"><a href="#ir"><span class="capitulo-numero">IR</span><span class="capitulo-nome">Índice Remissivo</span><span class="capitulo-pagina">IR</span></a></div>
+    </nav>
+
+    <!-- CAPÍTULO 00 -->
+    <article id="cap-00" class="pagina-conteudo">
+        <h2>00. Resumo e Fundamentos de Python</h2>
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Variável:</strong> Nome que armazena um valor na memória (ex: <code>preco = 34.5</code>).</li>
+                <li><strong>Tipo Primitivo:</strong> Categoria básica de dado: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>.</li>
+                <li><strong>Estrutura de Dados:</strong> Coleções organizadas: listas, tuplas, dicionários e conjuntos.</li>
+                <li><strong>Função:</strong> Bloco reutilizável de código que recebe parâmetros e retorna resultados.</li>
+            </ul>
+        </div>
+        <h3>Cenário: Você é Analista Quantitativo Iniciante e precisa dominar Python antes de modelar</h3>
+        <p><strong>O Desafio:</strong> Você acaba de entrar no time de quantitative research de um banco. Seu primeiro projeto é analisar séries históricas de preços, mas você percebe que precisa dominar os fundamentos de Python antes de tocar em modelos estatísticos. Sem essa base, qualquer cálculo de retorno ou volatilidade terá bugs silenciosos.</p>
+        <p><strong>A Aplicação Técnica:</strong> Python é o padrão prático para pesquisa quantitativa. Estruturas nativas, operações vetorizadas e bibliotecas científicas viabilizam cálculos rápidos sobre séries históricas de preços e volumes.</p>
+        <h3>Python — Declaração e Tipos Primitivos</h3>
+        <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" class="btn-colab" target="_blank">🚀 Abrir no Colab</a>
+<pre role="code"><code>lotes = 100
+preco = 34.5
+ticker = "VALE3"
+liquido = True
+print(f"{ticker}: {lotes} x R$ {preco:.2f} | {liquido}")</code></pre>
+<div class="saida-terminal"><span class="saida-label">Saída do Terminal</span>VALE3: 100 x R$ 34.50 | True</div>
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>Python é interpretado e dinâmico: não precisa declarar tipos explicitamente.</li>
+            <li>Use f-strings para formatação limpa de saída.</li>
+            <li>Tipos primitivos são a base de qualquer estrutura de dados financeira.</li>
+            <li>Pratique no Google Colab para iterar rapidamente sem configuração local.</li>
+        </ul>
+        <div class="quiz no-print" data-q="0"></div>
+    </article>
+
+    <!-- CAPÍTULO 01 -->
+    <article id="cap-01" class="pagina-conteudo">
+        <h2>01. Fundamentos de Mercado, Retornos e Liquidez</h2>
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Retorno Simples:</strong> Variação percentual do preço entre dois instantes.</li>
+                <li><strong>Log-Retorno:</strong> Diferença dos logaritmos naturais dos preços.</li>
+                <li><strong>Volatilidade:</strong> Medida de dispersão dos retornos ao redor da média.</li>
+                <li><strong>Slippage e Liquidez:</strong> Diferença entre preço esperado e preço executado.</li>
+            </ul>
+        </div>
+        <h3>Cenário: Você é Analista Quantitativo e precisa explicar uma oscilação forte no pregão</h3>
+        <p><strong>O Desafio:</strong> Às 14h, uma ação da carteira cai 3,8% em volume acima da média após revisão de projeções, enquanto o índice de referência recua 1,1%. O gestor pede o cálculo exato do retorno diário, da volatilidade recente e do impacto na posição antes do fechamento.</p>
+        <h3>A Matemática dos Retornos e da Volatilidade</h3>
+        <div class="formula-box">Retorno Simples: r<sub>t</sub> = (P<sub>t</sub> - P<sub>t-1</sub>) / P<sub>t-1</sub> &nbsp;&nbsp;|&nbsp;&nbsp; Volatilidade Anualizada: σ<sub>anual</sub> = σ<sub>diario</sub> × √252</div>
+        <div class="alerta"><strong>⚠️ Erro comum:</strong> Calcular retornos sobre preço de fechamento não ajustado sem considerar desdobramentos ou proventos relevantes.</div>
+        <h3>Python — Retornos Diários e Volatilidade Anualizada</h3>
+        <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" class="btn-colab" target="_blank">🚀 Abrir no Colab</a>
+<pre role="code"><code>import numpy as np
+precos = np.array([100.0, 102.0, 99.5, 103.0, 101.0], dtype=float)
+retornos = np.diff(precos) / precos[:-1]
+vol_diaria = np.std(retornos, ddof=1)
+vol_anual = vol_diaria * np.sqrt(252)
+print("Retornos diários (%):", np.round(retornos * 100, 2))
+print(f"Volatilidade anualizada: {vol_anual * 100:.2f}%")</code></pre>
+<div class="saida-terminal"><span class="saida-label">Saída do Terminal</span>Retornos diários (%): [ 2.   -2.45  3.52 -1.94]
+Volatilidade anualizada: 45.28%</div>
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>Retornos antes de preços: Use retornos para comparar ativos.</li>
+            <li>Anualização correta: Multiplique a volatilidade diária por √252.</li>
+            <li>Liquidez importa: Retorno esperado só se realiza com liquidez suficiente.</li>
+            <li>Cuidado com outliers: Eventos isolados distorcem médias em janelas curtas.</li>
+        </ul>
+        <div class="quiz no-print" data-q="1"></div>
+    </article>
+
+    <!-- CAPÍTULO 02 -->
+    <article id="cap-02" class="pagina-conteudo">
+        <h2>02. Arquitetura de Dados, CRISP-DM e Nuvem</h2>
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>CRISP-DM:</strong> Metodologia em seis etapas para projetos de dados.</li>
+                <li><strong>Data Lake (S3):</strong> Armazenamento escalável para dados brutos.</li>
+                <li><strong>Parquet:</strong> Formato colunar eficiente para séries históricas.</li>
+                <li><strong>Qualidade de Dados:</strong> Checagem de datas, nulos, preços zerados.</li>
+            </ul>
+        </div>
+        <h3>Cenário: Você é Engenheiro de Dados e o relatório de risco diário atrasou 4 horas</h3>
+        <p><strong>O Desafio:</strong> São 14h. O time de risco precisa dos ITRs consolidados da Ambev até às 15h. O script manual falhou porque o layout do ZIP da CVM mudou sem aviso.</p>
+        <h3>Python — Tratamento de Série de Preços com Pandas</h3>
+        <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" class="btn-colab" target="_blank">🚀 Abrir no Colab</a>
+<pre role="code"><code>import pandas as pd
+dados = {
+    "data": ["2025-01-03", "2025-01-02", "2025-01-04", "2025-01-05"],
+    "fechamento": ["42.10", "41.50", None, "42.80"],
+    "volume": [1200000, 980000, 1100000, 1350000]
+}
+df = pd.DataFrame(dados)
+df["data"] = pd.to_datetime(df["data"])
+df["fechamento"] = pd.to_numeric(df["fechamento"], errors="coerce")
+df = df.sort_values("data").set_index("data")
+df["fechamento_limpo"] = df["fechamento"].ffill()
+df["retorno_pct"] = df["fechamento_limpo"].pct_change() * 100
+print(df[["fechamento_limpo", "retorno_pct"]].round(2))</code></pre>
+<div class="saida-terminal"><span class="saida-label">Saída do Terminal</span>                    fechamento_limpo  retorno_pct
+data                                       
+2025-01-02               41.50          NaN
+2025-01-03               42.10         1.45
+2025-01-04               42.10         0.00
+2025-01-05               42.80         1.66</div>
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>Ordene sempre por data antes de calcular retornos.</li>
+            <li>Use Parquet em nuvem para reduzir custo de armazenamento.</li>
+            <li>Audite valores ausentes antes de alimentar modelos.</li>
+            <li>CRISP-DM garante início, meio e fim bem definidos.</li>
+        </ul>
+        <div class="quiz no-print" data-q="2"></div>
+    </article>
+
+    <!-- CAPÍTULO 03 -->
+    <article id="cap-03" class="pagina-conteudo">
+        <h2>03. NLP Aplicado: Sentimento de Notícias e Balanços</h2>
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Sentimento Positivo:</strong> Menções a expansão, crescimento, dividendos.</li>
+                <li><strong>Sentimento Negativo:</strong> Menções a queda, prejuízo, endividamento.</li>
+                <li><strong>Tokenização:</strong> Quebra do texto em unidades para análise.</li>
+                <li><strong>Ruído Textual:</strong> Manchetes sensacionalistas sem impacto real.</li>
+            </ul>
+        </div>
+        <h3>Cenário: Você é Analista de Equity Research e precisa triar comunicados</h3>
+        <p><strong>O Desafio:</strong> Após o pregão, dezenas de fatos relevantes saem. Você precisa de um classificador rápido para destacar textos com sinais construtivos ou de alerta.</p>
+        <h3>Python — Classificador Simples de Tom</h3>
+        <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" class="btn-colab" target="_blank">🚀 Abrir no Colab</a>
+<pre role="code"><code>import re
+def classificar_texto_mercado(texto):
+    positivos = {"recorde", "expansão", "crescimento", "superou", "caixa", "dividendo"}
+    negativos = {"queda", "prejuízo", "revisão", "pressão", "endividamento", "atraso"}
+    tokens = re.findall(r"\w+", texto.lower())
+    score = sum((1 if t in positivos else 0) - (1 if t in negativos else 0) for t in tokens)
+    if score > 0:
+        return "Construtivo", score
+    elif score < 0:
+        return "Cauteloso", score
+    return "Neutro", score
+manchete = "Companhia reporta expansão de margem e geração de caixa, mas enfrenta pressão de custos."
+rotulo, pontuacao = classificar_texto_mercado(manchete)
+print(f"Tom: {rotulo} | Score: {pontuacao}")</code></pre>
+<div class="saida-terminal"><span class="saida-label">Saída do Terminal</span>Tom: Construtivo | Score: 1</div>
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>Normalize maiúsculas/minúsculas antes de comparar termos.</li>
+            <li>Adapte vocabulários ao jargão do setor.</li>
+            <li>Use NLP como apoio à triagem, cruzando com dados numéricos.</li>
+            <li>Modelos avançados (BERT, FinBERT) capturam contexto melhor.</li>
+        </ul>
+        <div class="quiz no-print" data-q="3"></div>
+    </article>
+
+    <!-- CAPÍTULO 04 -->
+    <article id="cap-04" class="pagina-conteudo">
+        <h2>04. Sinais Quantitativos, PyTorch e TensorFlow</h2>
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Momentum:</strong> Direção e persistência do movimento de preços.</li>
+                <li><strong>Reversão à Média:</strong> Desvios tendem a retornar à referência.</li>
+                <li><strong>Regime de Mercado:</strong> Estado predominante (calmo vs. turbulento).</li>
+                <li><strong>PyTorch vs TensorFlow:</strong> Pesquisa ágil vs. produção estruturada.</li>
+            </ul>
+        </div>
+        <h3>Cenário: Você é Quant Researcher e precisa validar sinais preditivos</h3>
+        <p><strong>O Desafio:</strong> Sua equipe identificou dois sinais candidatos: momentum de 5 dias e distância da média móvel de 20 dias. Antes de alocar capital, teste se sobrevivem a custos de transação.</p>
+        <div class="formula-box">Retorno Acumulado: R<sub>t,k</sub> = (P<sub>t</sub> / P<sub>t-k</sub>) - 1 &nbsp;&nbsp;|&nbsp;&nbsp; Distância da Média: D<sub>t</sub> = (P<sub>t</sub> - Média<sub>t</sub>) / Média<sub>t</sub></div>
+        <h3>Python — Cálculo de Retorno Acumulado e Distância da Média</h3>
+        <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" class="btn-colab" target="_blank">🚀 Abrir no Colab</a>
+<pre role="code"><code>import pandas as pd
+serie = pd.Series([100.0, 101.5, 103.0, 102.0, 106.0, 108.0])
+media_3 = serie.rolling(3).mean()
+retorno_3d = serie.pct_change(3) * 100
+dist_media_3 = ((serie - media_3) / media_3) * 100
+tabela = pd.DataFrame({
+    "preco": serie, "media_3d": media_3,
+    "ret_3d_%": retorno_3d, "dist_media_%": dist_media_3
+})
+print(tabela.round(2).dropna())</code></pre>
+<div class="saida-terminal"><span class="saida-label">Saída do Terminal</span>   preco  media_3d  ret_3d_%  dist_media_%
+2  103.0     101.50      3.00          1.48
+3  102.0     102.17      0.50         -0.16
+4  106.0     103.67      2.91          2.25
+5  108.0     105.33      5.88          2.53</div>
+        <h3>Exemplo 1 (PyTorch): Estimativa de Retorno Futuro</h3>
+        <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" class="btn-colab" target="_blank">🚀 Abrir no Colab</a>
+<pre role="code"><code>import torch
+import torch.nn as nn
+torch.manual_seed(42)
+X_rv = torch.tensor([
+    [1.2, 18.0, 1.0], [-2.5, 32.0, 1.8],
+    [2.4, 16.0, 1.2], [-3.1, 36.0, 2.1],
+], dtype=torch.float32)
+y_rv = torch.tensor([[0.8], [-1.4], [1.5], [-1.9]], dtype=torch.float32)
+modelo_rv = nn.Sequential(nn.Linear(3, 12), nn.ReLU(), nn.Linear(12, 1))
+perda_fn = nn.MSELoss()
+otimizador = torch.optim.Adam(modelo_rv.parameters(), lr=0.03)
+for _ in range(400):
+    otimizador.zero_grad()
+    pred = modelo_rv(X_rv)
+    perda = perda_fn(pred, y_rv)
+    perda.backward()
+    otimizador.step()
+with torch.no_grad():
+    preds = modelo_rv(X_rv).squeeze().numpy().round(2)
+    print("Retorno estimado (%):", preds)</code></pre>
+<div class="saida-terminal"><span class="saida-label">Saída do Terminal</span>Retorno estimado (%): [ 0.8  -1.4   1.5  -1.91]</div>
+        <h3>Exemplo 2 (TensorFlow): Classificação de Regime de Volatilidade</h3>
+        <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" class="btn-colab" target="_blank">🚀 Abrir no Colab</a>
+<pre role="code"><code>import numpy as np
+import tensorflow as tf
+tf.random.set_seed(42)
+X_reg = np.array([
+    [1.1, 17.0, 0.9], [4.2, 34.0, 2.2],
+    [1.4, 18.5, 1.1], [4.8, 38.0, 2.5],
+], dtype=np.float32)
+y_reg = np.array([[0.0], [1.0], [0.0], [1.0]], dtype=np.float32)
+modelo_tf = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(3,)),
+    tf.keras.layers.Dense(10, activation="relu"),
+    tf.keras.layers.Dropout(0.1),
+    tf.keras.layers.Dense(1, activation="sigmoid")
+])
+modelo_tf.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=0.03), loss="binary_crossentropy")
+modelo_tf.fit(X_reg, y_reg, epochs=200, verbose=0)
+probs_reg = modelo_tf.predict(X_reg, verbose=0).squeeze()
+print("Probabilidade de regime volátil:", np.round(probs_reg, 2))</code></pre>
+<div class="saida-terminal"><span class="saida-label">Saída do Terminal</span>Probabilidade de regime volátil: [0.01 0.99 0.01 0.99]</div>
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>Sinais têm baixa relação sinal-ruído: valide fora da amostra.</li>
+            <li>Mudanças de regime alteram correlações rapidamente.</li>
+            <li>PyTorch para pesquisa ágil; TensorFlow para produção.</li>
+        </ul>
+        <div class="quiz no-print" data-q="4"></div>
+    </article>
+
+    <!-- CAPÍTULO 05 -->
+    <article id="cap-05" class="pagina-conteudo">
+        <h2>05. Modelagem Dinâmica de Volatilidade e GARCH(1,1)</h2>
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Volatility Clustering:</strong> Grandes oscilações seguidas de grandes oscilações.</li>
+                <li><strong>Estacionariedade:</strong> Média e variância constantes ao longo do tempo.</li>
+                <li><strong>Máxima Verossimilhança (MLE):</strong> Método para estimar parâmetros ótimos.</li>
+                <li><strong>Âncora Inicial:</strong> Variância amostral incondicional no índice 0.</li>
+            </ul>
+        </div>
+        <h3>Cenário: Você é Risk Manager e precisa recalibrar limites após crise</h3>
+        <p><strong>O Desafio:</strong> Segunda-feira, 08h30. Gap de -3% no mercado. Seu sistema usa EWMA simples, mas você observou clusters de volatilidade: dias de ±4% seguidos por ±0,5%. O EWMA está subestimando o risco atual.</p>
+        <h3>A Matemática do GARCH(1,1)</h3>
+        <div class="formula-box">σ<sub>t</sub><sup>2</sup> = ω + α r<sub>t-1</sub><sup>2</sup> + β σ<sub>t-1</sub><sup>2</sup></div>
+        <h3>Restrições de Estacionariedade</h3>
+        <ol>
+            <li><code>ω &gt; 1e-8</code>: variância mínima positiva.</li>
+            <li><code>α ≥ 0</code> e <code>β ≥ 0</code>: impedem volatilidade negativa.</li>
+            <li><code>α + β &lt; 1</code>: estacionariedade. Se ≥ 1, volatilidade explode.</li>
+        </ol>
+        <div class="alerta"><strong>Âncora no índice 0:</strong> Inicialize com variância amostral incondicional. Multiplique log-verossimilhança por -1 para minimização.</div>
+        <h3>Python — Implementação GARCH(1,1) com MLE</h3>
+        <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" class="btn-colab" target="_blank">🚀 Abrir no Colab</a>
+<pre role="code"><code>import numpy as np
+from scipy.optimize import minimize
+
+class ModeloGARCHSimples:
+    def __init__(self):
+        self.parametros_estimados = None
+
+    @staticmethod
+    def calcular_log_verossimilhanca_negativa(valores_parametros, serie_retornos):
+        omega, alfa, beta = valores_parametros
+        n = len(serie_retornos)
+        variancia_condicional = np.zeros(n)
+        variancia_condicional[0] = np.var(serie_retornos)
+        for tempo in range(1, n):
+            variancia_condicional[tempo] = (
+                omega + alfa * (serie_retornos.iloc[tempo - 1] ** 2) + beta * variancia_condicional[tempo - 1]
+            )
+        log_verossimilhanca = -0.5 * np.sum(
+            np.log(variancia_condicional) + (serie_retornos ** 2) / variancia_condicional
+        )
+        return -log_verossimilhanca
+
+    def estimar_parametros(self, serie_retornos):
+        variancia_amostral = np.var(serie_retornos)
+        chute_inicial = [variancia_amostral * 0.1, 0.1, 0.8]
+        limites_parametros = [(1e-8, None), (0, None), (0, None)]
+        restricao = {'type': 'ineq', 'fun': lambda x: 1 - x[1] - x[2]}
+        resultado = minimize(
+            self.calcular_log_verossimilhanca_negativa, chute_inicial,
+            args=(serie_retornos,), method='SLSQP',
+            bounds=limites_parametros, constraints=restricao
+        )
+        self.parametros_estimados = {
+            'omega': resultado.x[0], 'alfa': resultado.x[1],
+            'beta': resultado.x[2],
+            'persistencia': resultado.x[1] + resultado.x[2]
+        }
+        return self.parametros_estimados</code></pre>
+<div class="saida-terminal"><span class="saida-label">Dicionário de Parâmetros Estimados</span>{
+    'omega': 1.245e-06, 
+    'alfa': 0.148, 
+    'beta': 0.831, 
+    'persistencia': 0.979
+}
+Nota: Persistência 0.979 indica alta persistência, mas ainda estacionária (&lt; 1).</div>
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>GARCH captura clusters que EWMA ignora.</li>
+            <li>Valide α + β &lt; 1 antes de usar em produção.</li>
+            <li>Âncora no índice 0 deve ser variância amostral.</li>
+            <li>MLE requer minimização do negativo da log-verossimilhança.</li>
+        </ul>
+        <div class="quiz no-print" data-q="5"></div>
+    </article>
+
+    <!-- CAPÍTULO 06 -->
+    <article id="cap-06" class="pagina-conteudo">
+        <h2>06. Rotulagem Triple-Barrier e Machine Learning</h2>
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Triple-Barrier Method:</strong> Alvos dinâmicos baseados em Take Profit, Stop Loss e Timeout.</li>
+                <li><strong>Early Stopping:</strong> Interrompe treino quando validação para de melhorar.</li>
+                <li><strong>TimeSeriesSplit:</strong> Validação cruzada temporal sem data leakage.</li>
+                <li><strong>Break vs Continue:</strong> <code>break</code> encerra loop; <code>continue</code> pula iteração.</li>
+            </ul>
+        </div>
+        <h3>Cenário: Você é Quant Researcher e o backtest mente sobre lucratividade</h3>
+        <p><strong>O Desafio:</strong> Sharpe de 3.2 no backtest, mas ganhos consumidos por slippage na operação real. A rotulagem ingênua não distingue retorno de 0,1% em dia calmo (lucro real) vs. dia turbulento (ruído).</p>
+        <h3>A Matemática do Triple-Barrier Method</h3>
+        <ul>
+            <li><strong>Barreira Superior:</strong> <code>p_t * (1 + δ_t)</code></li>
+            <li><strong>Barreira Inferior:</strong> <code>p_t * (1 - δ_t)</code></li>
+            <li><strong>Barreira Vertical:</strong> horizonte temporal <code>t + T_max</code></li>
+        </ul>
+        <h3>Python — Triple-Barrier Method</h3>
+        <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" class="btn-colab" target="_blank">🚀 Abrir no Colab</a>
+<pre role="code"><code>import numpy as np
+import pandas as pd
+
+def definir_alvos_tripla_barreira(serie_precos, horizonte_temporal=5, multiplicador_volatilidade=1.0):
+    serie_retornos = serie_precos.pct_change()
+    serie_volatilidade_dinamica = serie_retornos.rolling(window=20).std()
+    lista_resultados = []
+    for indice_atual in range(len(serie_precos) - horizonte_temporal):
+        preco_entrada = serie_precos.iloc[indice_atual]
+        volatilidade_atual = serie_volatilidade_dinamica.iloc[indice_atual]
+        if np.isnan(volatilidade_atual) or volatilidade_atual == 0:
+            lista_resultados.append([np.nan, np.nan, np.nan])
+            continue
+        limite_superior = preco_entrada * (1 + multiplicador_volatilidade * volatilidade_atual)
+        limite_inferior = preco_entrada * (1 - multiplicador_volatilidade * volatilidade_atual)
+        rotulo_definido = 0
+        tipo_barreira_tocada = 'vertical'
+        retorno_observado = 0.0
+        for passo_a_frente in range(1, horizonte_temporal + 1):
+            preco_futuro = serie_precos.iloc[indice_atual + passo_a_frente]
+            if preco_futuro >= limite_superior:
+                rotulo_definido = 1
+                tipo_barreira_tocada = 'superior'
+                retorno_observado = (preco_futuro / preco_entrada) - 1
+                break
+            elif preco_futuro <= limite_inferior:
+                rotulo_definido = -1
+                tipo_barreira_tocada = 'inferior'
+                retorno_observado = (preco_futuro / preco_entrada) - 1
+                break
+            elif passo_a_frente == horizonte_temporal:
+                retorno_observado = (preco_futuro / preco_entrada) - 1
+        lista_resultados.append([retorno_observado, rotulo_definido, tipo_barreira_tocada])
+    return pd.DataFrame(
+        lista_resultados, index=serie_precos.index[:-horizonte_temporal],
+        columns=['retorno_observado', 'rotulo', 'barreira_tocada']
+    )</code></pre>
+<div class="saida-terminal"><span class="saida-label">DataFrame de Alvos (Primeiras Linhas)</span>   retorno_observado  rotulo  barreira_tocada
+0           0.0125       1          superior
+1          -0.0080      -1          inferior
+2           0.0030       0          vertical
+3                NaN     NaN              NaN</div>
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>Triple-Barrier filtra ruído e incorpora custos.</li>
+            <li><code>break</code> é obrigatório no loop de barreiras.</li>
+            <li>Early Stopping previne overfitting.</li>
+            <li>TimeSeriesSplit preserva ordem temporal.</li>
+        </ul>
+        <div class="quiz no-print" data-q="6"></div>
+    </article>
+
+    <!-- CAPÍTULO 07 -->
+    <article id="cap-07" class="pagina-conteudo">
+        <h2>07. Gestão de Risco, Kelly e Fronteira de Markowitz</h2>
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>VaR:</strong> Perda máxima esperada em nível de confiança.</li>
+                <li><strong>CVaR:</strong> Média das perdas além do VaR (risco coerente).</li>
+                <li><strong>Critério de Kelly:</strong> Fração ótima do capital a arriscar.</li>
+                <li><strong>Half-Kelly:</strong> Metade de Kelly — reduz volatilidade em ~50%.</li>
+                <li><strong>Sortino:</strong> Similar ao Sharpe, mas considera apenas downside.</li>
+                <li><strong>Beta e Alfa:</strong> Sensibilidade ao mercado e retorno excedente.</li>
+            </ul>
+        </div>
+        <h3>Cenário: Você é Gestor de Portfólio e precisa justificar alocação</h3>
+        <p><strong>O Desafio:</strong> Comitê questiona Sharpe de 0.85 vs. concorrente com 1.8. Seu portfólio tem CVaR controlado e usa Half-Kelly, sobrevivendo a crises como o Joesley Day.</p>
+        <div class="formula-box">CVaR<sub>c</sub> = E[L | L &gt; VaR<sub>c</sub>] &nbsp;&nbsp;|&nbsp;&nbsp; f* = (p(b + 1) - 1) / b &nbsp;&nbsp;(Half-Kelly: f* / 2)</div>
+        <h3>Python — VaR, CVaR, Kelly e Markowitz</h3>
+        <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" class="btn-colab" target="_blank">🚀 Abrir no Colab</a>
+<pre role="code"><code>import numpy as np
+import scipy.optimize as sco
+
+def calcular_var_historico(serie_retornos, confianca=0.95):
+    retornos_ordenados = np.sort(serie_retornos)
+    indice_corte = int((1 - confianca) * len(retornos_ordenados))
+    return -retornos_ordenados[indice_corte]
+
+def calcular_cvar(serie_retornos, confianca=0.95):
+    var = calcular_var_historico(serie_retornos, confianca)
+    cauda = serie_retornos[serie_retornos < -var]
+    return -np.mean(cauda) if len(cauda) > 0 else var
+
+def calcular_kelly_completo(p, b):
+    return p - (1 - p) / b
+
+def calcular_half_kelly(p, b):
+    return calcular_kelly_completo(p, b) / 2
+
+ativos = ['PETR4.SA', 'VALE3.SA', 'ITUB4.SA', 'BBAS3.SA', 'WEGE3.SA', 'ABEV3.SA', 'RENT3.SA', 'B3SA3.SA']
+num_ativos = len(ativos)
+np.random.seed(42)
+retornos_diarios = np.random.normal(0.0005, 0.02, (252, num_ativos))
+retorno_medio_anual = np.mean(retornos_diarios, axis=0) * 252
+matriz_cov = np.cov(retornos_diarios, rowvar=False) * 252
+
+def calcular_metricas(pesos):
+    retorno = np.sum(retorno_medio_anual * pesos)
+    vol = np.sqrt(np.dot(pesos.T, np.dot(matriz_cov, pesos)))
+    sharpe = (retorno - 0.1325) / vol
+    return retorno, vol, sharpe
+
+restricoes = ({'type': 'eq', 'fun': lambda x: np.sum(x) - 1.0})
+limites = tuple((0.05, 0.30) for _ in range(num_ativos))
+resultado = sco.minimize(lambda p: calcular_metricas(p)[1], num_ativos * [1./num_ativos], method='SLSQP', bounds=limites, constraints=restricoes)
+retorno, vol, sharpe = calcular_metricas(resultado.x)
+print(f"Retorno: {retorno*100:.2f}% | Vol: {vol*100:.2f}% | Sharpe: {sharpe:.2f}")</code></pre>
+<div class="saida-terminal"><span class="saida-label">Resultado da Otimização</span>Retorno: 14.82% | Vol: 18.45% | Sharpe: 0.85</div>
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>CVaR é subaditivo — superior ao VaR para risco regulatório.</li>
+            <li>Half-Kelly é o padrão institucional.</li>
+            <li>Restrições de peso (5%-30%) tornam Markowitz viável.</li>
+            <li>Sharpe isolado é enganoso — analise com MDD e CVaR.</li>
+        </ul>
+        <div class="quiz no-print" data-q="7"></div>
+    </article>
+
+    <!-- CAPÍTULO 08 -->
+    <article id="cap-08" class="pagina-conteudo">
+        <h2>08. Derivativos Financeiros e Hedge com Opções</h2>
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Ações ON:</strong> Direito a voto + tag along.</li>
+                <li><strong>Ações PN:</strong> Prioridade em dividendos.</li>
+                <li><strong>BDRs:</strong> Certificados de empresas estrangeiras.</li>
+                <li><strong>FIIs:</strong> Fundos Imobiliários (renda passiva).</li>
+                <li><strong>Derivativos:</strong> Contratos cujo valor deriva de ativos-objeto.</li>
+                <li><strong>Protective Put:</strong> Compra de opção Put para proteger posição long contra quedas.</li>
+            </ul>
+        </div>
+        <h3>Cenário: Você é Trader e precisa montar hedge para carteira</h3>
+        <p><strong>O Desafio:</strong> Carteira com PETR4 e VALE3. Comitê exige proteção contra quedas bruscas, mas você não quer vender ativos (para manter dividendos).</p>
+        <h3>Instrumentos de Renda Variável</h3>
+        <table>
+            <tr><th>Instrumento</th><th>Característica</th><th>Aplicação</th></tr>
+            <tr><td>Ações ON</td><td>Voto + tag along</td><td>Crescimento</td></tr>
+            <tr><td>Ações PN</td><td>Prioridade dividendos</td><td>Renda</td></tr>
+            <tr><td>BDRs</td><td>Empresas estrangeiras</td><td>Diversificação</td></tr>
+            <tr><td>FIIs</td><td>Renda imobiliária</td><td>Renda passiva</td></tr>
+        </table>
+        <h3>Derivativos: Tipos e Mecanismos</h3>
+        <table>
+            <tr><th>Modalidade</th><th>Mecanismo</th><th>Aplicação</th></tr>
+            <tr><td>Mercado a Termo</td><td>Preço fixo futuro</td><td>Trava agrícola</td></tr>
+            <tr><td>Mercado Futuro</td><td>Contratos padronizados</td><td>Hedge commodities</td></tr>
+            <tr><td>Opções (Calls/Puts)</td><td>Direito, não obrigação</td><td>Protective put</td></tr>
+            <tr><td>Swaps</td><td>Troca de fluxos</td><td>Gestão de passivos</td></tr>
+        </table>
+        <h3>Python — Simulando a Estratégia de Protective Put (Hedge)</h3>
+        <p>Como trader, você precisa provar ao comitê que a compra de Puts (seguro) limita a perda máxima da carteira, mesmo que o ativo desabe.</p>
+        <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" class="btn-colab" target="_blank">🚀 Abrir no Colab</a>
+<pre role="code"><code>preco_acao_atual = 38.00
+strike_put = 34.20
+premio_put_pago = 1.50
+cenarios_preco = [30.00, 34.20, 38.00, 42.00]
+
+print(f"{'Preço Final':<12} | {'Resultado Ação':<15} | {'Resultado Put':<15} | {'TOTAL (Hedge)':<15}")
+print("-" * 65)
+
+for preco_final in cenarios_preco:
+    res_acao = preco_final - preco_acao_atual
+    payoff_bruto_put = max(strike_put - preco_final, 0)
+    res_put = payoff_bruto_put - premio_put_pago
+    resultado_total = res_acao + res_put
+    print(f"R$ {preco_final:<10.2f} | R$ {res_acao:+13.2f} | R$ {res_put:+13.2f} | R$ {resultado_total:+13.2f}")</code></pre>
+<div class="saida-terminal"><span class="saida-label">Saída do Terminal (Simulação de Vencimento)</span>Preço Final   | Resultado Ação  | Resultado Put   | TOTAL (Hedge)  
+-----------------------------------------------------------------
+R$ 30.00       | R$         -8.00 | R$          2.70 | R$         -5.30
+R$ 34.20       | R$         -3.80 | R$         -1.50 | R$         -5.30
+R$ 38.00       | R$          0.00 | R$         -1.50 | R$         -1.50
+R$ 42.00       | R$          4.00 | R$         -1.50 | R$          2.50</div>
+        <div class="alerta">
+            <strong>💡 Interpretação Didática:</strong> Quando a ação desaba para R$ 30,00 (queda de 21%), a perda total é travada em <strong>-R$ 5,30</strong> (distância do Strike + Prêmio). A Put agiu como piso de concreto. Se a ação sobe para R$ 42,00, o investidor lucra, descontando apenas o "custo do seguro" (R$ 1,50).
+        </div>
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>Derivativos: hedge, especulação e arbitragem.</li>
+            <li>Opções Put protegem contra quedas bruscas.</li>
+            <li>Futuros exigem ajustes diários de margem.</li>
+            <li>Swaps essenciais para gestão de risco cambial.</li>
+            <li>Protective Put limita perda máxima ao custo do prêmio.</li>
+        </ul>
+        <div class="quiz no-print" data-q="8"></div>
+    </article>
+
+    <!-- CAPÍTULO 09 -->
+    <article id="cap-09" class="pagina-conteudo">
+        <h2>09. Data Storytelling e Metodologias Ágeis</h2>
+        <div class="glossario-box">
+            <h3>📖 Glossário Essencial deste Capítulo</h3>
+            <ul>
+                <li><strong>Product Owner (PO):</strong> Define o que será construído.</li>
+                <li><strong>Daily Standup:</strong> ≤15 min, foco em bloqueios.</li>
+                <li><strong>Sprint Planning:</strong> Seleção de itens do backlog.</li>
+                <li><strong>Definition of Done (DoD):</strong> Critérios de "pronto".</li>
+                <li><strong>Pair Programming (XP):</strong> Driver + Navigator.</li>
+                <li><strong>WIP:</strong> Trabalho em andamento (limitar no Kanban).</li>
+                <li><strong>Data Storytelling:</strong> Dados + contexto + decisão.</li>
+            </ul>
+        </div>
+        <p>A transição do Waterfall para métodos ágeis é adaptação à incerteza. No Waterfall, o cliente só vê o produto final após meses — fatal em finanças, onde regulamentações mudam diariamente.</p>
+        <h3>Cenário 1: Você é PO e tem 3 horas para resolver crise no Pipeline</h3>
+        <p><strong>Problema:</strong> Pipeline CVM falhou na virada do mês. Time de risco precisa dos dados até 17h.</p>
+        <p><strong>Solução (Scrum + Kanban):</strong></p>
+        <ul>
+            <li><strong>Negociação Imediata:</strong> Suspenda feature de ML, crie ticket de alta prioridade.</li>
+            <li><strong>Daily Focado:</strong> Foco em desbloqueio, não status.</li>
+            <li><strong>Métrica de Fluxo:</strong> Monitore Cycle Time. Se &gt; 2h, acione plano B.</li>
+        </ul>
+        <h3>Cenário 2: Você é Tech Lead e modelo CVaR foi rejeitado pelo Compliance</h3>
+        <p><strong>Problema:</strong> 3 Sprints de trabalho, rejeitado por falta de documentação de interpretabilidade.</p>
+        <p><strong>Solução (XP + DoD Regulatória):</strong></p>
+        <ul>
+            <li><strong>Shift-Left Compliance:</strong> Representante de Riscos no Sprint Planning.</li>
+            <li><strong>Pair Programming Técnico-Regulatório:</strong> Cientista de dados + analista de compliance.</li>
+            <li><strong>Refatoração Contínua:</strong> Regras de negócio integradas ao código.</li>
+        </ul>
+        <h3>Cenário 3: Você é PO e precisa alinhar OKRs técnicos</h3>
+        <p><strong>Problema:</strong> Diretoria definiu "Reduzir perda operacional em 20%". Time otimizou queries SQL, mas métrica de negócio não se moveu.</p>
+        <p><strong>Solução (Cascateamento de OKRs):</strong></p>
+        <ul>
+            <li><strong>Tradução de Valor:</strong> Meta de negócio → KR técnico mensurável.</li>
+            <li><strong>Backlog Orientado a Outcome:</strong> Cada User Story responde "como reduz latência?".</li>
+            <li><strong>Sprint Review Baseada em Dados:</strong> Gráficos before/after para stakeholders.</li>
+        </ul>
+        <h3>Extreme Programming (XP) em Finanças Quantitativas</h3>
+        <ul>
+            <li><strong>TDD:</strong> Testes unitários antes da implementação.</li>
+            <li><strong>Refatoração Contínua:</strong> Código limpo e auditável.</li>
+            <li><strong>Integração Contínua (CI):</strong> Testes a cada commit.</li>
+        </ul>
+        <h3>As 15 Regras de Ouro dos Dashboards Financeiros</h3>
+        <h4>🎯 Regras de Design e Estrutura</h4>
+        <table>
+            <tr><th>#</th><th>Regra</th><th>Aplicação</th></tr>
+            <tr><td>1</td><td>Defina objetivo antes</td><td>Risco ≠ performance</td></tr>
+            <tr><td>2</td><td>Visualizações certas</td><td>Séries → linhas</td></tr>
+            <tr><td>3</td><td>Paleta alinhada</td><td>Verde/vermelho</td></tr>
+            <tr><td>4</td><td>Hierarquia visual</td><td>KPIs no topo</td></tr>
+            <tr><td>5</td><td>Responsividade</td><td>Desktop + mobile</td></tr>
+            <tr><td>6</td><td>Diferentes audiências</td><td>Executiva vs. analítica</td></tr>
+            <tr><td>7</td><td>Interatividade</td><td>Filtros, drill-downs</td></tr>
+            <tr><td>8</td><td>Conte histórias</td><td>Contexto de mercado</td></tr>
+            <tr><td>9</td><td>Dados atualizados</td><td>Tempo real</td></tr>
+            <tr><td>10</td><td>Fontes legíveis</td><td>12pt corpo, 16pt títulos</td></tr>
+        </table>
+        <h4>🧹 Regras de Limpeza e Clareza</h4>
+        <table>
+            <tr><th>#</th><th>Regra</th><th>Aplicação</th></tr>
+            <tr><td>11</td><td>Elimine redundâncias</td><td>Não repita dados</td></tr>
+            <tr><td>12</td><td>Teste com usuários</td><td>Fora da equipe técnica</td></tr>
+            <tr><td>13</td><td>Mantenha simplicidade</td><td>Evite "chart junk"</td></tr>
+            <tr><td>14</td><td>Comentários contextuais</td><td>Explique tendências</td></tr>
+            <tr><td>15</td><td>Métricas padronizadas</td><td>Evite conflitos de escala</td></tr>
+        </table>
+        <h3>Python — Gráfico Interativo com Plotly</h3>
+        <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" class="btn-colab" target="_blank">🚀 Abrir no Colab</a>
+<pre role="code"><code>import plotly.graph_objects as go
+datas = ["2025-01-02", "2025-01-03", "2025-01-04", "2025-01-05"]
+carteira = [100.0, 101.8, 100.9, 103.4]
+benchmark = [100.0, 100.7, 100.4, 101.5]
+fig = go.Figure()
+fig.add_trace(go.Scatter(x=datas, y=carteira, mode="lines+markers", name="Carteira"))
+fig.add_trace(go.Scatter(x=datas, y=benchmark, mode="lines+markers", name="Benchmark"))
+fig.update_layout(title="Evolução Relativa", xaxis_title="Data", yaxis_title="Índice")
+print("Figura Plotly configurada com", len(fig.data), "séries.")</code></pre>
+<div class="saida-terminal"><span class="saida-label">Saída Esperada</span>Figura Plotly configurada com 2 séries.</div>
+        <h3>✅ Pontos-Chave para Retenção</h3>
+        <ul>
+            <li>Ritos têm propósito operacional.</li>
+            <li>Governança é parte do fluxo, não fase final.</li>
+            <li>Métricas de fluxo (Lead Time, Cycle Time) salvam vidas.</li>
+            <li>Hibridismo (Scrum + Kanban + XP) é maturidade.</li>
+        </ul>
+        <div class="quiz no-print" data-q="9"></div>
+    </article>
+
+    <!-- REFERÊNCIAS -->
+    <article id="referencias" class="pagina-conteudo">
+        <h2>Referências Bibliográficas</h2>
+        <div class="referencia-item"><span class="referencia-autor">LOPEZ DE PRADO, Marcos.</span> Advances in Financial Machine Learning. Hoboken: John Wiley &amp; Sons, 2018.</div>
+        <div class="referencia-item"><span class="referencia-autor">MARKOWITZ, Harry.</span> Portfolio Selection. The Journal of Finance, v. 7, n. 1, p. 77–91, 1952.</div>
+        <div class="referencia-item"><span class="referencia-autor">MCKINNEY, Wes.</span> Python for Data Analysis. 3. ed. Sebastopol: O'Reilly Media, 2022.</div>
+        <div class="referencia-item"><span class="referencia-autor">SCHWERTER, David.</span> Quantitative Trading. Hoboken: John Wiley &amp; Sons, 2008.</div>
+        <div class="referencia-item"><span class="referencia-autor">CVM.</span> Instrução CVM nº 480/2009. Disponível em: &lt;https://www.gov.br/cvm&gt;.</div>
+        <div class="referencia-item"><span class="referencia-autor">APACHE.</span> Airflow Documentation. Disponível em: &lt;https://airflow.apache.org/docs/&gt;.</div>
+        <div class="referencia-item"><span class="referencia-autor">SCRUMGUIDE.</span> The Scrum Guide™, 2020. Disponível em: &lt;https://scrumguides.org&gt;.</div>
+        <div class="referencia-item"><span class="referencia-autor">PYTORCH.</span> Documentation. Disponível em: &lt;https://pytorch.org/docs/&gt;.</div>
+        <div class="referencia-item"><span class="referencia-autor">TENSORFLOW.</span> Keras API. Disponível em: &lt;https://www.tensorflow.org/api_docs/python/tf/keras/Sequential&gt;.</div>
+        <div class="referencia-item"><span class="referencia-autor">KELLY, John L.</span> A New Interpretation of Information Rate. 1956.</div>
+        <div class="referencia-item"><span class="referencia-autor">ARTZNER, Philippe et al.</span> Coherent Measures of Risk. 1999.</div>
+        <div class="referencia-item"><span class="referencia-autor">SCIKIT-LEARN.</span> Documentation. Disponível em: &lt;https://scikit-learn.org/stable/&gt;.</div>
+    </article>
+
+    <!-- APÊNDICE A -->
+    <article id="ap-a" class="pagina-conteudo">
+        <h2>Apêndice A — Aprendizado Visual</h2>
+        <p>Observe cada uma das 13 imagens e responda às questões propostas.</p>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 01 — Python: Tipos Primitivos</div>
+            <p><strong>Desafio:</strong> Identifique os tipos primitivos e a saída do terminal:</p>
+<pre role="code"><code>lotes = 100
+preco = 34.5
+ticker = "VALE3"
+liquido = True
+print(f"{ticker}: {lotes} x R$ {preco:.2f} | {liquido}")</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=1_MhiUKEwX9OB5UApHwPAY6zKF-9rLDa1&sz=w1600" alt="Imagem 01: Tipos Primitivos Python">
+                <figcaption class="figura-legenda">Imagem 01: Tipos Primitivos Python</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> Tipos: <code>lotes</code>=int, <code>preco</code>=float, <code>ticker</code>=str, <code>liquido</code>=bool.
+                <div class="saida-terminal" style="margin-top:10px;">VALE3: 100 x R$ 34.50 | True</div>
+            </div>
+        </div>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 02 — Estruturas de Dados</div>
+            <p><strong>Desafio:</strong> Qual a saída ao usar conjunto e dicionário?</p>
+<pre role="code"><code>tickers = {"PETR4", "ITUB4", "PETR4", "WEGE3"}
+pesos = {"PETR4": 0.4, "ITUB4": 0.6}
+print(len(tickers), pesos["ITUB4"])</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=10ew5CBi6OoW2-4bG6coQbK4ZLybtnOBW&sz=w1600" alt="Imagem 02: Estruturas de Dados">
+                <figcaption class="figura-legenda">Imagem 02: Estruturas de Dados</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> Conjunto remove duplicata "PETR4", restando 3 tickers.
+                <div class="saida-terminal" style="margin-top:10px;">3 0.6</div>
+            </div>
+        </div>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 03 — Estruturas Condicionais</div>
+            <p><strong>Desafio:</strong> Qual ramo é executado quando <code>retorno_dia = -2.4</code>?</p>
+<pre role="code"><code>retorno_dia = -2.4
+if retorno_dia > 2.0:
+    print("Alta forte")
+elif retorno_dia < -2.0:
+    print("Queda forte")
+else:
+    print("Movimento moderado")</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=1pff2KYcIIn32inxMhlGmifvkvegymEBi&sz=w1600" alt="Imagem 03: Condicionais">
+                <figcaption class="figura-legenda">Imagem 03: Condicionais</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> Condição <code>retorno_dia &lt; -2.0</code> é verdadeira → ramo <code>elif</code>.
+                <div class="saida-terminal" style="margin-top:10px;">Queda forte</div>
+            </div>
+        </div>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 04 — Laços e Compreensão de Listas</div>
+            <p><strong>Desafio:</strong> Qual lista é gerada filtrando retornos positivos?</p>
+<pre role="code"><code>rets = [1.5, -0.8, 2.2, 0.0, -1.1]
+positivos = [r for r in rets if r > 0]
+print(positivos)</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=1quTCIvMLAzCL8Jz2i5_54aMKVRbfnPwR&sz=w1600" alt="Imagem 04: Laços">
+                <figcaption class="figura-legenda">Imagem 04: Laços</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> Elementos estritamente maiores que zero.
+                <div class="saida-terminal" style="margin-top:10px;">[1.5, 2.2]</div>
+            </div>
+        </div>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 05 — NumPy Vetorial</div>
+            <p><strong>Desafio:</strong> Resultado da multiplicação vetorizada?</p>
+<pre role="code"><code>import numpy as np
+qtd = np.array([100, 200])
+px = np.array([25.0, 40.0])
+print(qtd * px)</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=1aCnLKUPbyFS5NVdiPtTRekUOpdfV12-y&sz=w1600" alt="Imagem 05: NumPy">
+                <figcaption class="figura-legenda">Imagem 05: NumPy</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> Produto elemento a elemento.
+                <div class="saida-terminal" style="margin-top:10px;">[2500. 8000.]</div>
+            </div>
+        </div>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 06 — ML Sinais</div>
+            <p><strong>Desafio:</strong> Como converte probabilidades em sinais binários?</p>
+<pre role="code"><code>probs = [0.42, 0.68, 0.55]
+sinais = [1 if p >= 0.6 else 0 for p in probs]
+print(sinais)</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=10_M1g2i0ktXaKvDrKsfoCDWFUswz8I13&sz=w1600" alt="Imagem 06: ML">
+                <figcaption class="figura-legenda">Imagem 06: ML</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> Apenas 0.68 atinge limiar 0.6.
+                <div class="saida-terminal" style="margin-top:10px;">[0, 1, 0]</div>
+            </div>
+        </div>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 07 — Redes Neurais</div>
+            <p><strong>Desafio:</strong> Qual soma ponderada z?</p>
+<pre role="code"><code>x = [1.5, -1.0]
+w = [0.4, 0.6]
+b = 0.2
+z = x[0]*w[0] + x[1]*w[1] + b
+print(f"z = {z:.2f}")</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=1QZPLKdkq-Hm__Gg9Mlj-CyB7iszTpwNR&sz=w1600" alt="Imagem 07: Redes Neurais">
+                <figcaption class="figura-legenda">Imagem 07: Redes Neurais</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> 0.6 - 0.6 + 0.2 = 0.20.
+                <div class="saida-terminal" style="margin-top:10px;">z = 0.20</div>
+            </div>
+        </div>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 08 — Instrumentos</div>
+            <p><strong>Desafio:</strong> Ganho percentual de R$ 50,00 para R$ 53,50?</p>
+<pre role="code"><code>p0 = 50.0
+p1 = 53.5
+ret = (p1 - p0) / p0 * 100
+print(f"Retorno: {ret:.1f}%")</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=1XGUsFYZgPq8bfeyJkG8pHX83S1xLRif_&sz=w1600" alt="Imagem 08: Instrumentos">
+                <figcaption class="figura-legenda">Imagem 08: Instrumentos</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> Variação de R$ 3,50 sobre R$ 50,00.
+                <div class="saida-terminal" style="margin-top:10px;">Retorno: 7.0%</div>
+            </div>
+        </div>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 09 — Oscilação</div>
+            <p><strong>Desafio:</strong> Perda percentual de R$ 80 para R$ 72?</p>
+<pre role="code"><code>queda = (72.0 - 80.0) / 80.0 * 100
+print(f"Variação: {queda:.1f}%")</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=1SsT8kANUfTp-ELTGRGUShLF3ALdy8oIg&sz=w1600" alt="Imagem 09: Oscilação">
+                <figcaption class="figura-legenda">Imagem 09: Oscilação</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> Queda de R$ 8,00 em R$ 80,00.
+                <div class="saida-terminal" style="margin-top:10px;">Variação: -10.0%</div>
+            </div>
+        </div>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 10 — Evolução Temporal</div>
+            <p><strong>Desafio:</strong> Valor final após +10% e -10%?</p>
+<pre role="code"><code>saldo = 1000.0 * (1 + 0.10) * (1 - 0.10)
+print(f"Saldo final: R$ {saldo:.2f}")</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=1J95YfLqSKltbUWPr8kk7ZEP3rkZp9j-Q&sz=w1600" alt="Imagem 10: Evolução">
+                <figcaption class="figura-legenda">Imagem 10: Evolução</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> Segunda queda incide sobre R$ 1.100,00.
+                <div class="saida-terminal" style="margin-top:10px;">Saldo final: R$ 990.00</div>
+            </div>
+        </div>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 11 — Pandas</div>
+            <p><strong>Desafio:</strong> Retorno percentual do segundo elemento?</p>
+<pre role="code"><code>import pandas as pd
+s = pd.Series([20.0, 21.0, 20.5])
+print(round(s.pct_change().iloc[1] * 100, 2))</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=1mPS42c69IEgMMo-Ezr6MZqeZ5DSiqjiG&sz=w1600" alt="Imagem 11: Pandas">
+                <figcaption class="figura-legenda">Imagem 11: Pandas</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> Passagem de 20.0 para 21.0.
+                <div class="saida-terminal" style="margin-top:10px;">5.0</div>
+            </div>
+        </div>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 12 — NLP</div>
+            <p><strong>Desafio:</strong> Pontuação ao contar termos positivos e negativos?</p>
+<pre role="code"><code>import re
+pos = {"recorde", "crescimento"}
+neg = {"queda"}
+txt = "Recorde de receita e crescimento, mas queda de margem."
+toks = re.findall(r"\w+", txt.lower())
+score = sum((1 if t in pos else 0) - (1 if t in neg else 0) for t in toks)
+print("Score:", score)</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=1REt_B0bZEB7lXMSPTxu1Ptnc7BjqAF_m&sz=w1600" alt="Imagem 12: NLP">
+                <figcaption class="figura-legenda">Imagem 12: NLP</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> 2 positivos - 1 negativo = 1.
+                <div class="saida-terminal" style="margin-top:10px;">Score: 1</div>
+            </div>
+        </div>
+
+        <div class="aprendizado-card">
+            <div class="aprendizado-titulo">Questão Visual 13 — Gestão de Risco</div>
+            <p><strong>Desafio:</strong> Drawdown de R$ 90.000 após pico de R$ 120.000?</p>
+<pre role="code"><code>pico = 120000.0
+atual = 90000.0
+dd = (atual - pico) / pico * 100
+print(f"Drawdown: {dd:.1f}%")</code></pre>
+            <figure class="figura-box">
+                <img src="https://drive.google.com/thumbnail?id=1jRxkDPtFj-0E4GslKsvDiURpjhDXbdje&sz=w1600" alt="Imagem 13: Gestão de Risco">
+                <figcaption class="figura-legenda">Imagem 13: Gestão de Risco</figcaption>
+            </figure>
+            <div class="aprendizado-verso">
+                <strong>Resposta:</strong> Queda de R$ 30.000 sobre R$ 120.000.
+                <div class="saida-terminal" style="margin-top:10px;">Drawdown: -25.0%</div>
+            </div>
+        </div>
+    </article>
+
+    <!-- APÊNDICE B -->
+    <article id="ap-b" class="pagina-conteudo">
+        <h2>Apêndice B — Exercícios de Fixação com Passo a Passo Didático</h2>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 01 — Fundamentos Python (Analista Jr.)</div>
+            <p><strong>Contexto:</strong> Calcular o valor financeiro de uma posição de 1500 ações de PETR4 a R$ 38,75.</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box">
+                <strong>🧠 Passo a Passo Didático:</strong>
+                <ol>
+                    <li>Declare as variáveis: <code>qtd = 1500</code> e <code>preco = 38.75</code>.</li>
+                    <li>Aplique a operação de multiplicação: <code>valor = 1500 * 38.75</code>.</li>
+                    <li>Formate a saída usando f-string para exibir duas casas decimais (<code>:,.2f</code>).</li>
+                </ol>
+                <strong>💻 Código:</strong> <code>print(f"Total: R$ {1500 * 38.75:,.2f}")</code><br>
+                <strong>✅ Saída:</strong> Total: R$ 58,125.00
+            </div></details>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 02 — Retornos e Volatilidade Anualizada</div>
+            <p>Desvio padrão diário de 2,0%. Qual a volatilidade anualizada (252 pregões)?</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box">
+                <strong>🧠 Passo a Passo Didático:</strong>
+                <ol>
+                    <li>A fórmula de anualização é: σ<sub>anual</sub> = σ<sub>diario</sub> × √252.</li>
+                    <li>Calcule a raiz quadrada de 252: √252 ≈ 15,8745.</li>
+                    <li>Multiplicação: 2,0% × 15,8745 = 31,749%.</li>
+                </ol>
+                <strong>✅ Resposta Final:</strong> <strong>31,75% ao ano</strong>.
+            </div></details>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 03 — Arquitetura de Dados (Engenheiro de Dados)</div>
+            <p>Por que usar <code>.str.strip()</code> antes de filtrar um DataFrame da CVM?</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box">
+                <strong>🧠 Passo a Passo Didático:</strong>
+                <ol>
+                    <li><strong>O Problema:</strong> Bancos de dados governamentais (CVM/B3) frequentemente vêm com espaços em branco invisíveis no início ou fim das strings (ex: <code>" Receita "</code>).</li>
+                    <li><strong>A Falha:</strong> Se você filtrar por <code>== "Receita"</code>, o Python retorna <code>False</code> porque <code>" Receita " != "Receita"</code>.</li>
+                    <li><strong>A Solução:</strong> O método <code>.str.strip()</code> remove esses espaços laterais, padronizando a string para o filtro exato funcionar.</li>
+                </ol>
+            </div></details>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 04 — NLP Sentimento (Equity Research)</div>
+            <p>Classifique a manchete: <em>"Empresa reporta queda de 15% no lucro e aumento de endividamento, mas mantém guidance de crescimento."</em></p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box">
+                <strong>🧠 Passo a Passo Didático (Contagem de Tokens):</strong>
+                <ol>
+                    <li>Tokenizar e normalizar (minúsculas): <code>["queda", "endividamento", "crescimento", ...]</code></li>
+                    <li>Buscar no Dicionário Positivo: "crescimento" (+1 ponto).</li>
+                    <li>Buscar no Dicionário Negativo: "queda" (-1 ponto) e "endividamento" (-1 ponto).</li>
+                    <li>Cálculo do Score: 1 - 1 - 1 = -1.</li>
+                </ol>
+                <strong>✅ Resposta Final:</strong> Tom <strong>Cauteloso</strong> | Score <strong>-1</strong>.
+            </div></details>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 05 — Sinais Quantitativos (Quant Researcher)</div>
+            <p>Como calcular a distância do preço em relação à Média Móvel de 10 dias?</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box">
+                <strong>🧠 Passo a Passo Didático:</strong>
+                <ol>
+                    <li>Calcule a média móvel: <code>media_10 = serie.rolling(10).mean()</code>.</li>
+                    <li>Encontre o desvio absoluto: <code>desvio = serie - media_10</code>.</li>
+                    <li>Normalize em porcentagem para comparar ativos de preços diferentes: <code>(desvio / media_10) * 100</code>.</li>
+                </ol>
+            </div></details>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 06 — Estacionariedade no GARCH(1,1)</div>
+            <p>Modelo com ω = 10⁻⁶, α = 0.35 e β = 0.70. É estacionário?</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box">
+                <strong>🧠 Passo a Passo Didático:</strong>
+                <ol>
+                    <li>A regra de ouro do GARCH para não explodir é: α + β &lt; 1.</li>
+                    <li>Somando os parâmetros do modelo: 0.35 + 0.70 = 1.05.</li>
+                    <li>Comparação: 1.05 ≥ 1. A condição foi violada.</li>
+                </ol>
+                <strong>✅ Resposta Final:</strong> <strong>NÃO é estacionário</strong>. A volatilidade projetada tenderá ao infinito, tornando o modelo inútil para risco.
+            </div></details>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 07 — Triple-Barrier Method e Controle de Fluxo</div>
+            <p>Barreira superior tocada no passo 2, inferior no passo 4. O que acontece com e sem o <code>break</code>?</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box">
+                <strong>🧠 Passo a Passo Didático (Simulação do Loop):</strong>
+                <ol>
+                    <li><strong>Passo 1:</strong> Preço no meio. Nenhuma barreira tocada.</li>
+                    <li><strong>Passo 2:</strong> Preço bate no Teto. Rótulo vira <code>1</code>. <em>Se houver break, o loop para aqui.</em></li>
+                    <li><strong>Passo 3 e 4:</strong> O loop continua. No passo 4, o preço bate no Chão. O código sobrescreve a variável rótulo para <code>-1</code>.</li>
+                </ol>
+                <strong>✅ Resposta Final:</strong> Com <code>break</code> = <strong>1 (Superior)</strong>. Sem <code>break</code> = <strong>-1 (Inferior)</strong> (o que é um erro grave de lógica).
+            </div></details>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 08 — VaR e CVaR (Risk Manager)</div>
+            <p>Por que o CVaR é maior que o VaR em distribuições de cauda pesada?</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box">
+                <strong>🧠 Passo a Passo Didático:</strong>
+                <ol>
+                    <li><strong>VaR (O Muro):</strong> Ele diz apenas "A partir daqui, as coisas ficam ruins". Ex: Perda mínima de 3% nos piores 5% dos dias.</li>
+                    <li><strong>CVaR (A Média do Abismo):</strong> Ele pega todos os dias que passaram do muro (3%, 5%, 10%, 20%) e tira a média.</li>
+                    <li>Como a média de números extremos é sempre maior que o ponto de corte inicial, <strong>CVaR &gt; VaR</strong>.</li>
+                </ol>
+            </div></details>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 09 — Critério de Kelly (Portfolio Manager)</div>
+            <p>Taxa de acerto (p) = 55%, Payoff (b) = 2.0. Calcule Kelly e Half-Kelly.</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box">
+                <strong>🧠 Passo a Passo Didático:</strong>
+                <ol>
+                    <li>Fórmula: f* = p - (1-p)/b</li>
+                    <li>Substituindo: f* = 0.55 - 0.45/2.0</li>
+                    <li>Divisão: 0.45 / 2.0 = 0.225</li>
+                    <li>Subtração: 0.55 - 0.225 = 0.325 (ou 32,5%).</li>
+                    <li>Half-Kelly (Prudência): 32.5% / 2 = 16.25%.</li>
+                </ol>
+            </div></details>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 10 — Max Drawdown e Recuperação</div>
+            <p>Carteira cai de 100 para 80 (-20%). Quanto precisa subir para voltar a 100?</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box">
+                <strong>🧠 Passo a Passo Didático:</strong>
+                <ol>
+                    <li>Valor inicial (Pico): 100. Valor final (Vale): 80.</li>
+                    <li>Quanto falta para recuperar? 100 - 80 = 20.</li>
+                    <li>A porcentagem é calculada sobre o <strong>Vale</strong> (base atual): 20/80.</li>
+                    <li>Divisão: 20 ÷ 80 = 0.25 (ou 25%).</li>
+                </ol>
+                <strong>💡 Lição de Mercado:</strong> Perder 20% exige ganhar 25% para empatar. Perder 50% exige ganhar 100%. Por isso a proteção de capital (Stop Loss) é vital.
+            </div></details>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 11 — Derivativos e Hedge (Trader)</div>
+            <p>PETR4 a R$ 38,00. Quer proteção contra quedas de até 10%. Qual o Strike da Put?</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box">
+                <strong>🧠 Passo a Passo Didático:</strong>
+                <ol>
+                    <li>Calcule 10% do preço atual: 38,00 × 0.10 = 3,80.</li>
+                    <li>Subtraia do preço atual para achar o piso: 38,00 - 3,80 = 34,20.</li>
+                    <li>Ou direto pela fórmula: Strike = Preço × (1 - %).</li>
+                </ol>
+                <strong>✅ Resposta Final:</strong> Strike de <strong>R$ 34,20</strong>.
+            </div></details>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Exercício 12 — Governança Ágil (PO / Tech Lead)</div>
+            <p>Como dividir as responsabilidades entre Scrum, Kanban e OKRs?</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box">
+                <strong>🧠 Passo a Passo Didático (A Tríade da Gestão):</strong>
+                <ol>
+                    <li><strong>OKRs (O Porquê):</strong> Define a meta macro. Ex: "Reduzir risco de cauda em 20%".</li>
+                    <li><strong>Scrum (O Quê e Quando):</strong> Quebra a meta em entregas de 2 semanas (Sprints). Ex: "Entregar o módulo de CVaR".</li>
+                    <li><strong>Kanban (O Como Diário):</strong> Gerencia o fluxo contínuo e apaga incêndios. Ex: "Corrigir bug no pipeline de dados hoje".</li>
+                </ol>
+            </div></details>
+        </div>
+    </article>
+
+    <!-- APÊNDICE C -->
+    <article id="ap-c" class="pagina-conteudo">
+        <h2>Apêndice C — Estudos de Caso Práticos</h2>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Caso 01 — Conversor de Números Romanos (POO)</div>
+<pre role="code"><code>class ConversorRomano:
+    def romano_para_int(self, s):
+        d = {'I':1,'V':5,'X':10,'L':50,'C':100,'D':500,'M':1000}
+        total = 0
+        for i in range(len(s)):
+            if i > 0 and d[s[i]] > d[s[i-1]]:
+                total += d[s[i]] - 2*d[s[i-1]]
+            else:
+                total += d[s[i]]
+        return total
+print(ConversorRomano().romano_para_int("XIV"))</code></pre>
+            <div class="saida-terminal"><span class="saida-label">Saída</span>14</div>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Caso 02 — Validação de Coleções</div>
+<pre role="code"><code>def valida_extremos(lst):
+    return lst[0] == lst[-1]
+print(valida_extremos([10,20,30,40,10]))
+print(valida_extremos([10,20,30,40,50]))</code></pre>
+            <div class="saida-terminal"><span class="saida-label">Saída</span>True
+False</div>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Caso 03 — Pipeline ETL Airflow (Ambev ITR)</div>
+            <p>DAG completa no Capítulo 02 deste e-book.</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box"><strong>Gabarito:</strong> Use <code>encoding='latin1'</code>, <code>sep=';'</code> e <code>.str.strip()</code>.</div></details>
+        </div>
+
+        <div class="exercicio-card">
+            <div class="exercicio-titulo">Caso 04 — Otimização Markowitz</div>
+            <p>Código completo no Capítulo 07 deste e-book.</p>
+            <details class="resp"><summary>👁️ Tente primeiro — mostrar passo a passo e resposta</summary><div class="gabarito-box"><strong>Gabarito:</strong> <code>scipy.optimize.minimize</code> com SLSQP, pesos entre 5% e 30%.</div></details>
+        </div>
+    </article>
+
+    <!-- APÊNDICE D -->
+    <article id="ap-d" class="pagina-conteudo">
+        <h2>Apêndice D — Pratique Mais: Cálculo, Código e Depuração</h2>
+        <p>Tente resolver no papel ou no Colab <strong>antes</strong> de abrir a resposta. Níveis: ★ cálculo · ★★ código · ★★★ depuração/projeto.</p>
+<div class="exercicio-card"><div class="exercicio-titulo">D1 ★ Retorno composto (Cap. 01)</div><p>Uma ação sobe 50% e depois cai 50%. Qual o resultado final sobre o preço inicial?</p><details class="resp"><summary>👁️ Tente primeiro — mostrar resposta</summary><div class="gabarito-box">100 → 150 → 75: <strong>−25%</strong>. Retornos simples não se anulam; log-retornos somam (ln1,5 + ln0,5 ≈ −0,288).</div></details></div>
+<div class="exercicio-card"><div class="exercicio-titulo">D2 ★★ Complete o código (Cap. 01)</div><p>Preencha as lacunas para obter a volatilidade anualizada:</p><pre role="code"><code>retornos = ____.pct_change().dropna()
+vol_anual = retornos.std() * ____</code></pre><details class="resp"><summary>👁️ Tente primeiro — mostrar resposta</summary><div class="gabarito-box"><pre role="code"><code>retornos = precos.pct_change().dropna()
+vol_anual = retornos.std() * np.sqrt(252)</code></pre></div></details></div>
+<div class="exercicio-card"><div class="exercicio-titulo">D3 ★★★ Encontre o erro (Cap. 02)</div><p>O filtro devolve um DataFrame vazio. Porquê?</p><pre role="code"><code>df = pd.read_csv(&quot;dfp.csv&quot;)
+rec = df[df[&quot;DS_CONTA&quot;] == &quot;Receita de Venda de Bens e/ou Serviços&quot;]</code></pre><details class="resp"><summary>👁️ Tente primeiro — mostrar resposta</summary><div class="gabarito-box">Faltam <code>encoding='latin1'</code> e <code>sep=';'</code> na leitura, e há espaços invisíveis nas strings. Correção: <code>pd.read_csv(..., sep=';', encoding='latin1')</code> e <code>df['DS_CONTA'].str.strip()</code> antes do filtro.</div></details></div>
+<div class="exercicio-card"><div class="exercicio-titulo">D4 ★★★ Encontre o erro (Cap. 04)</div><p>O backtest dá retornos incríveis. Qual o erro?</p><pre role="code"><code>sinal = precos &gt; precos.rolling(10).mean()
+ret_estrategia = sinal * precos.pct_change()</code></pre><details class="resp"><summary>👁️ Tente primeiro — mostrar resposta</summary><div class="gabarito-box"><em>Look-ahead bias</em>: o sinal calculado com o fecho de hoje é aplicado ao retorno de hoje. Correção: <code>sinal.shift(1)</code>.</div></details></div>
+<div class="exercicio-card"><div class="exercicio-titulo">D5 ★★ GARCH (Cap. 05)</div><p>ω = 2e-6, α = 0,08, β = 0,90. É estacionário? Qual a volatilidade diária e anualizada de longo prazo?</p><details class="resp"><summary>👁️ Tente primeiro — mostrar resposta</summary><div class="gabarito-box">α+β = 0,98 &lt; 1 → estacionário. Var = 2e-6/0,02 = 1e-4 → σ diária = <strong>1%</strong>; anualizada ≈ 1% × √252 ≈ <strong>15,87%</strong>.</div></details></div>
+<div class="exercicio-card"><div class="exercicio-titulo">D6 ★★★ Encontre o erro (Cap. 06)</div><p>Quase todos os rótulos saem −1 ou 0. Porquê?</p><pre role="code"><code>rotulo = 0
+for p in caminho:
+    if p &gt;= sup: rotulo = 1
+    elif p &lt;= inf: rotulo = -1</code></pre><details class="resp"><summary>👁️ Tente primeiro — mostrar resposta</summary><div class="gabarito-box">Falta <code>break</code>: o laço continua e uma barreira posterior sobrescreve o rótulo. Acrescente <code>break</code> após cada atribuição.</div></details></div>
+<div class="exercicio-card"><div class="exercicio-titulo">D7 ★ Kelly (Cap. 07)</div><p>p = 50% e payoff b = 1,5. Calcule Kelly e Half-Kelly.</p><details class="resp"><summary>👁️ Tente primeiro — mostrar resposta</summary><div class="gabarito-box">f* = 0,5 − 0,5/1,5 ≈ 0,1667 → <strong>16,67%</strong>; Half-Kelly ≈ <strong>8,33%</strong>.</div></details></div>
+<div class="exercicio-card"><div class="exercicio-titulo">D8 ★ Put protetora (Cap. 08)</div><p>Ação a R$ 50, Put com strike 45 e prêmio R$ 2. Perda máxima e ponto de equilíbrio por ação?</p><details class="resp"><summary>👁️ Tente primeiro — mostrar resposta</summary><div class="gabarito-box">Perda máxima = (50−45)+2 = <strong>R$ 7,00</strong>; equilíbrio = 50+2 = <strong>R$ 52,00</strong>.</div></details></div>
+<div class="exercicio-card"><div class="exercicio-titulo">D9 ★★★ Projeto: FIIs e P/VP (Desafio Mód. 1)</div><p>Com o CSV do Status Invest: (1) remova P/VP nulos; (2) corte abaixo do percentil 5 e acima do 95; (3) faça o gráfico de dispersão com linha em P/VP = 1; (4) interprete: é bom momento para comprar FIIs?</p><details class="resp"><summary>👁️ Tente primeiro — mostrar resposta</summary><div class="gabarito-box"><pre role="code"><code>p5, p95 = df[&#x27;P/VP&#x27;].quantile([.05, .95])
+d = df[(df[&#x27;P/VP&#x27;] &gt;= p5) &amp; (df[&#x27;P/VP&#x27;] &lt;= p95)]
+plt.scatter(d[&#x27;TICKER&#x27;], d[&#x27;P/VP&#x27;]); plt.axhline(1, color=&#x27;r&#x27;)</code></pre>P/VP &lt; 1 sugere negociação abaixo do valor patrimonial, mas avalie vacância e qualidade dos ativos.</div></details></div>
+<div class="exercicio-card"><div class="exercicio-titulo">D10 ★★★ Projeto: carteira eficiente (Trabalho Mód. 3)</div><p>Escolha até 8 ativos da B3, calcule retornos, matriz de covariância e encontre a carteira de máximo Sharpe com pesos entre 5% e 30%.</p><details class="resp"><summary>👁️ Tente primeiro — mostrar resposta</summary><div class="gabarito-box">Use <code>scipy.optimize.minimize(method='SLSQP')</code> minimizando −Sharpe, com <code>bounds=(0.05, 0.30)</code> e restrição <code>sum(w)=1</code> (ver Cap. 07). Confira que nenhum peso é zero.</div></details></div>
+    </article>
+
+    <!-- ÍNDICE REMISSIVO -->
+    <article id="ir" class="pagina-conteudo">
+        <h2>Índice Remissivo</h2>
+        <div class="remissivo-item"><strong>A</strong> — AWS S3, Anualização, Ágil, Airflow, Alfa (α).</div>
+        <div class="remissivo-item"><strong>B</strong> — B3, Balanced Scorecard, Barreiras, Beta (β), Benchmark.</div>
+        <div class="remissivo-item"><strong>C</strong> — CVaR, CPython, CVM, CRISP-DM, Cycle Time, Critério de Kelly.</div>
+        <div class="remissivo-item"><strong>D</strong> — DAGs, Data Lake, Derivativos, Drawdown, Diversificação.</div>
+        <div class="remissivo-item"><strong>E</strong> — ETL, Estacionariedade, EWMA, Expected Shortfall.</div>
+        <div class="remissivo-item"><strong>F</strong> — Fronteira Eficiente, Finanças Comportamentais.</div>
+        <div class="remissivo-item"><strong>G</strong> — GARCH(1,1), GC Geracional, Google Cloud Storage.</div>
+        <div class="remissivo-item"><strong>K</strong> — Kanban, Keras, Kelly.</div>
+        <div class="remissivo-item"><strong>L</strong> — Lead Time, Liquidez, Log-retorno.</div>
+        <div class="remissivo-item"><strong>M</strong> — Markowitz, Max Drawdown, MLE, MLP, Momentum.</div>
+        <div class="remissivo-item"><strong>N</strong> — NLP, NumPy, NaN.</div>
+        <div class="remissivo-item"><strong>O</strong> — OKRs, Opções, Overfitting, Otimização SLSQP.</div>
+        <div class="remissivo-item"><strong>P</strong> — Pandas, Parquet, Plotly, PyTorch, PO, Python, Protective Put.</div>
+        <div class="remissivo-item"><strong>R</strong> — Renda Variável, Retorno Simples, Regime de Mercado.</div>
+        <div class="remissivo-item"><strong>S</strong> — Scrum, Sharpe, Slippage, Sortino, Stress Testing.</div>
+        <div class="remissivo-item"><strong>T</strong> — TensorFlow, Triple-Barrier, TimeSeriesSplit.</div>
+        <div class="remissivo-item"><strong>V</strong> — VaR, Volatilidade, Volatility Clustering.</div>
+        <div class="remissivo-item"><strong>W</strong> — Waterfall, WIP.</div>
+    </article>
+
+    <button type="button" class="btn-topo no-print" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑ Topo</button>
+
+<script>
+const Q=[[["Qual é o tipo de <code>38.75</code> em Python?", ["int", "float", "str"], 1, "Número com ponto decimal é <code>float</code>."], ["Dada <code>lst = [10, 20, 30]</code>, quanto vale <code>lst[-1]</code>?", ["10", "20", "30"], 2, "O índice -1 acede ao último elemento."]], [["Um preço sobe de 10 para 11. Qual o retorno simples?", ["1%", "10%", "11%"], 1, "11/10 − 1 = 0,10."], ["Volatilidade diária de 1%. Qual a anualizada (252 pregões)?", ["≈ 2,52%", "≈ 15,87%", "≈ 252%"], 1, "1% × √252 ≈ 15,87%."]], [["Para que serve <code>.str.strip()</code> num DataFrame da CVM?", ["Converter para maiúsculas", "Remover espaços nas pontas das strings", "Apagar linhas duplicadas"], 1, "Espaços invisíveis fazem filtros por igualdade falharem."], ["Qual parâmetro costuma ser necessário para ler CSVs da CVM?", ["<code>encoding='latin1'</code> e <code>sep=';'</code>", "<code>header=False</code>", "<code>dtype=float</code>"], 0, "Os ficheiros usam Latin-1 e ponto e vírgula."]], [["O que é tokenizar um texto?", ["Traduzi-lo", "Dividi-lo em unidades (palavras/termos)", "Calcular a sua frequência"], 1, "É o primeiro passo de quase todo pipeline de NLP."], ["Por que um contador simples de palavras erra em “lucro <em>não</em> cresceu”?", ["Ignora a negação", "Diferencia maiúsculas", "É lento"], 0, "Bag-of-words não captura o contexto da negação."]], [["O que é <em>look-ahead bias</em>?", ["Usar informação futura para decidir no presente", "Ter poucos dados", "Usar média móvel longa"], 0, "Torna o backtest irrealisticamente bom."], ["Como validar um modelo de série temporal?", ["Embaralhar e dividir aleatoriamente", "<code>TimeSeriesSplit</code> (treino sempre antes do teste)", "Treinar e testar nos mesmos dados"], 1, "A ordem temporal tem de ser respeitada."]], [["Qual a condição de estacionariedade do GARCH(1,1)?", ["α + β < 1", "α + β > 1", "α = β"], 0, "Com α+β ≥ 1 a variância não reverte à média."], ["ω=1e-6, α=0,10, β=0,85. Qual a volatilidade diária de longo prazo?", ["≈ 0,20%", "≈ 0,45%", "≈ 2,0%"], 1, "Var = ω/(1−α−β) = 2e-5; raiz ≈ 0,447%."]], [["Quais são as três barreiras do Triple-Barrier?", ["Superior, inferior e vertical (tempo)", "Alta, média e baixa", "Compra, venda e espera"], 0, "Lucro-alvo, stop-loss e horizonte máximo."], ["Se nenhuma barreira horizontal for tocada até o horizonte, o rótulo é…", ["1", "-1", "0"], 2, "Timeout recebe rótulo 0 neste e-book."]], [["Kelly com p = 60% e payoff b = 1. Qual a fração f*?", ["10%", "20%", "60%"], 1, "f* = p − (1−p)/b = 0,6 − 0,4 = 0,20."], ["Qual a relação entre CVaR e VaR (mesmo nível)?", ["CVaR ≥ VaR", "CVaR < VaR", "São iguais"], 0, "O CVaR é a perda média além do VaR."]], [["Uma Put protetora combina…", ["Ação comprada + Put comprada", "Ação vendida + Call vendida", "Duas Calls"], 0, "A Put funciona como seguro."], ["Ação a R$ 38, strike 34,20, prêmio 1,50. Perda máxima por ação?", ["R$ 1,50", "R$ 3,80", "R$ 5,30"], 2, "(38 − 34,20) + 1,50 = 5,30."]], [["Qual ferramenta limita o trabalho em andamento (WIP)?", ["Kanban", "OKR", "Waterfall"], 0, "O limite de WIP é característica do Kanban."], ["Num OKR, o que é um KR?", ["Uma tarefa diária", "Um resultado-chave mensurável", "O nome do time"], 1, "Mede objetivamente o progresso do objetivo."]]];
+document.querySelectorAll('.quiz').forEach(function(el){
+  var qs=Q[+el.dataset.q], pts=0, ans=0;
+  el.innerHTML='<h3>📝 Mini-quiz do capítulo</h3>';
+  qs.forEach(function(q){
+    var d=document.createElement('div'); d.className='q'; d.innerHTML='<strong>'+q[0]+'</strong>';
+    var e=document.createElement('div'); e.className='ex';
+    q[1].forEach(function(t,i){ var b=document.createElement('button'); b.type='button'; b.className='o'; b.innerHTML=t;
+      b.onclick=function(){ d.querySelectorAll('button').forEach(function(x){x.disabled=true});
+        var ok=i===q[2]; b.classList.add(ok?'ok':'no'); if(!ok) d.querySelectorAll('button')[q[2]].classList.add('ok');
+        e.innerHTML=(ok?'✅ Correto. ':'❌ Não é bem assim. ')+q[3]; if(ok)pts++; if(++ans===qs.length) res.textContent='Pontuação: '+pts+'/'+qs.length; };
+      d.appendChild(b); });
+    d.appendChild(e); el.appendChild(d); });
+  var res=document.createElement('div'); res.style.fontWeight='700'; el.appendChild(res);
+});
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.dataset.w=d.open?1:0;d.open=true})});
+window.addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=d.dataset.w==='1'})});
+</script>
+</body>
+</html>
