@@ -47,21 +47,12 @@ Há ainda referências bibliográficas e índice remissivo. As respostas dos exe
 
 ### 1. Ler o e-book
 
-Abra `renda-variavel-v2.html` em qualquer navegador moderno. Para ler direto pelo GitHub, ative o **GitHub Pages** (Settings → Pages) e acesse a página publicada.
+Baixe o arquivo html e abra `renda-variavel-v2.html` em qualquer navegador moderno. 
 
 ### 2. Rodar os exercícios
 
 **Opção A: Google Colab (sem instalar nada).** No Colab, vá em *Arquivo → Abrir notebook → GitHub*, cole o endereço do repositório e abra o notebook. As células já instalam PyTorch e TensorFlow com `!pip`.
 
-**Opção B: local.** Requer Python 3.12 ou superior.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate        # no Windows: .venv\Scripts\activate
-pip install numpy pandas scipy scikit-learn jupyter
-pip install torch tensorflow     # opcionais: só para as células RV 7 e RV 8
-jupyter notebook exercicios_renda_fixa_e_variavel.ipynb
-```
 
 Execute as células **em ordem**. A Parte 2 reutiliza a função `analisar_sentimento` (definida na Parte 1) no Exercício RV 04; se for rodar só a Parte 2, copie essa função antes.
 
