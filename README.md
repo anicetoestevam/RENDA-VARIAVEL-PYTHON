@@ -4,6 +4,16 @@ E-book interativo e exercícios práticos de **renda variável aplicada ao setor
 
 > **Aviso:** conteúdo educacional. Tickers, preços e cenários dos exemplos são ilustrativos e não constituem recomendação de investimento.
 
+## Links de outros repositórios
+
+| Recurso | Link |
+| :--- | :--- |
+| **Analista de Mercado (Indicadores)** | [Análise de Mercado]([[https://www.figma.com/proto/Oq2LfsG38M9JxEfdTfZ7wO/Rob%C3%B4-L%C3%B3gico?node-id=10-3&code-node-id=10-3&t=As41ZYu6EWFuzQyJ-1&scaling=contain&content-scaling=responsive&page-id=0%3A1&starting-point-node-id=10%3A3](https://github.com/anicetoestevam/ANALISTA-MERCADO)](https://github.com/anicetoestevam/ANALISTA-MERCADO)) |
+
+---
+
+
+
 ## Conteúdo do repositório
 
 ```
