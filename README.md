@@ -119,6 +119,7 @@ O HTML precisa de internet para exibir os **13 diagramas do Apêndice A** (carre
 - ARTZNER, P. et al. Coherent Measures of Risk. 1999.
 - MCKINNEY, W. *Python for Data Analysis*. 3. ed. O'Reilly, 2022.
 - CVM. Dados abertos de companhias abertas: <https://dados.cvm.gov.br>
+- Materiais da XPE.
 
 A lista completa está no capítulo de referências do e-book.
 
