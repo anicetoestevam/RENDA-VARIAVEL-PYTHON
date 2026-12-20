@@ -8,7 +8,7 @@ E-book interativo e exercícios práticos de **renda variável aplicada ao setor
 
 | Recurso | Link |
 | :--- | :--- |
-| **Analista de Mercado (Indicadores)** | Aplicativo ([streamlit.app](https://github.com/anicetoestevam/ANALISTA-MERCADO) |
+| **Analista de Mercado (Indicadores)** | Aplicativo ([streamlit.app](https://github.com/anicetoestevam/ANALISTA-MERCADO)) |
 | **Renda Fixa** | Renda Fixa com Python ([GitHub](https://github.com/anicetoestevam/RENDA-FIXA-COM-PYTHON)) |
 | **Finanças Quantitativas** | Fórmulas e aplicações ([GitHub](https://github.com/anicetoestevam/FINANCAS-QUANTITATIVAS))|
 
