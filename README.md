@@ -4,12 +4,12 @@ E-book interativo e exercícios práticos de **renda variável aplicada ao setor
 
 > **Aviso:** conteúdo educacional. Tickers, preços e cenários dos exemplos são ilustrativos e não constituem recomendação de investimento.
 
-## Links de outros repositórios
+## Links de outros repositórios similares
 
 | Recurso | Link |
 | :--- | :--- |
 | **Analista de Mercado (Indicadores)** | Análise de Mercado ([streamlit.app](https://github.com/anicetoestevam/ANALISTA-MERCADO) |
-| **Renda Fixa** | Análise de Mercado ([GitHub]([https://github.com/anicetoestevam/ANALISTA-MERCADO](https://github.com/anicetoestevam/RENDA-FIXA-COM-PYTHON)) |
+| **Renda Fixa** | Análise de Mercado ([GitHub](https://github.com/anicetoestevam/RENDA-FIXA-COM-PYTHON)) |
 
 
 ---
