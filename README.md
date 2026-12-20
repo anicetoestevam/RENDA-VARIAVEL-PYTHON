@@ -15,7 +15,7 @@ Imagens/
 ├── README.md
 ```
 
-> O notebook é **compartilhado** com o repositório de Renda Fixa e tem duas partes. Neste repositório, use a **Parte 2: Renda Variável**. A Parte 1 (Renda Fixa) pertence ao repositório complementar.
+> O notebook é **compartilhado** com o repositório de Renda Fixa e tem duas partes. Neste repositório, use a **Parte 2: Renda Variável**. A Parte 1 (Renda Fixa) pertence ao repositório complementar (https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig).
 
 ## O que o e-book cobre
 
