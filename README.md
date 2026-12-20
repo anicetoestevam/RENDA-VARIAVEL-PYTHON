@@ -8,7 +8,7 @@ E-book interativo e exercícios práticos de **renda variável aplicada ao setor
 
 | Recurso | Link |
 | :--- | :--- |
-| **Analista de Mercado (Indicadores)** | [Análise de Mercado]([](https://github.com/anicetoestevam/ANALISTA-MERCADO)](https://github.com/anicetoestevam/ANALISTA-MERCADO) |
+| **Analista de Mercado (Indicadores)** | [Análise de Mercado]([GitHub](https://github.com/anicetoestevam/ANALISTA-MERCADO)](https://github.com/anicetoestevam/ANALISTA-MERCADO) |
 
 ---
 
